@@ -2,7 +2,7 @@ import {
   ArrowDown, ArrowRight, ArrowUpRight, Calculator, ClipboardList, FileBarChart2,
   Layers3, Mail, MessageSquareText, RefreshCw, Workflow,
 } from "lucide-react";
-import { ProductConcepts } from "../components/product-concepts";
+import { Products } from "../components/products";
 import { SiteHeader } from "../components/site-header";
 import { WorkspaceConcept } from "../components/workspace-concept";
 import { Wordmark } from "../components/wordmark";
@@ -121,7 +121,7 @@ export default function Home() {
           </div>
         </section>
 
-        <ProductConcepts />
+        <Products />
 
         <section aria-labelledby="contact-title" className="section contact-section" id="contact" tabIndex={-1}>
           <div className="shell contact-inner">

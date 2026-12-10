@@ -1,6 +1,6 @@
 # Opervia
 
-Opervia is an independent software brand focused on practical, scalable business software. The workspace illustration uses sample data, and Opervia Quote is presented as an upcoming product concept. Contact links open the visitor’s email app with `arda@opervia.co` as the recipient.
+Opervia is an independent software brand focused on practical, scalable business software. The homepage features Opervia Quote, the first public product demo, with a screenshot of its sample project. Contact links open the visitor’s email app with `arda@opervia.co` as the recipient.
 
 The site uses the Next.js App Router, TypeScript, Tailwind CSS, Lucide React, and Geist loaded locally through `next/font`. The public page and metadata routes are prerendered during the production build. The site requires no environment variables or application services.
 
@@ -64,17 +64,17 @@ components/
   site-header.tsx          Navigation and mobile menu
   wordmark.tsx             Brand symbol and wordmark lockup
   workspace-concept.tsx    HTML/CSS workspace illustration
-  product-concepts.tsx     Product concepts section
-  product-concept-card.tsx Shared concept card and preview area
-  quote-preview.tsx        Static Opervia Quote illustration
+  products.tsx             Products section and live demo showcase
+  product-card.tsx         Shared product card and demo link
   illustration-caption.tsx Label for static product previews
 lib/
   site.ts                  Brand, canonical URL, email, and navigation
 public/
   icon.svg                 Shared SVG brand symbol and favicon
+  products/                Product screenshots
 eslint.config.mjs           Next.js ESLint configuration
 postcss.config.mjs          Tailwind CSS integration
 tsconfig.json               TypeScript configuration
 ```
 
-To add a product concept, add a `ProductConceptCard` in `components/product-concepts.tsx` and pass its preview as a child. The same card accepts an accessible interactive demo component. For static illustrations, include `IllustrationCaption` inside the preview’s figure. Update `lib/site.ts` if the contact email or canonical domain changes.
+To add a product, add a `ProductCard` in `components/products.tsx` and pass its screenshot or preview as a child. Verify the product’s public demo URL before publishing. Update `lib/site.ts` if the contact email or canonical domain changes.

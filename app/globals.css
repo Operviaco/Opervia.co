@@ -218,7 +218,7 @@
   }
 
   .concept-board,
-  .quote-visual {
+  .product-visual {
     --grid-color: #dce5f4;
     background-color: #eef3fb;
     background-image: linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
@@ -583,6 +583,9 @@
 
   .product-copy h3 { margin-top: .9rem; font-size: 1.85rem; }
   .product-copy > p { max-width: 28rem; }
+  .product-copy > .product-tagline { color: var(--color-brand); font-size: 1rem; font-weight: 610; }
+  .product-actions { display: grid; justify-items: start; gap: .6rem; margin-top: 1.35rem; }
+  .product-actions p { color: var(--color-muted); font-size: .82rem; }
   .product-copy ul { display: grid; gap: .52rem; margin-top: 1.2rem; }
 
   .product-copy li {
@@ -602,63 +605,28 @@
     border-top: 1px solid #dee7f5;
   }
 
-  .quote-visual {
+  .product-visual {
     display: grid;
     place-items: center;
     align-content: center;
     gap: .85rem;
-    padding: clamp(1.15rem, 3.5vw, 2.65rem);
+    padding: clamp(1.05rem, 2.5vw, 1.85rem);
   }
 
-  .quote-sheet {
-    width: min(100%, 23rem);
-    border: 1px solid #d9e2f0;
-    border-radius: .55rem;
+  .product-screenshot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #c6d5e8;
+    border-radius: .5rem;
     background: white;
-    box-shadow: 0 10px 28px #20385413;
+    box-shadow: 0 12px 28px #2038541e;
   }
 
-  .quote-header {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: .65rem;
-    padding: .85rem;
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .quote-icon {
-    display: grid;
-    place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: .35rem;
-    color: var(--color-accent);
-    background: #edf2fb;
-  }
-
-  .quote-header strong { display: block; font-size: .87rem; }
-  .quote-header small { display: block; color: var(--color-muted); font-size: .65rem; }
-  .quote-rows { display: grid; gap: .75rem; padding: .85rem; }
-
-  .quote-rows > div,
-  .quote-total {
-    display: flex;
-    justify-content: space-between;
-    gap: .5rem;
+  .product-visual figcaption {
+    color: var(--color-muted);
     font-size: .76rem;
-  }
-
-  .quote-rows span { color: #53647e; }
-  .quote-rows strong { font-weight: 600; }
-
-  .quote-total {
-    margin: 0 .85rem .85rem;
-    padding: .65rem .55rem;
-    border-radius: .28rem;
-    background: #eef2fc;
-    color: #344799;
-    font-weight: 650;
+    text-align: center;
   }
 
   .contact-section { background: var(--color-brand); color: white; }
