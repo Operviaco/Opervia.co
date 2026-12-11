@@ -13,6 +13,7 @@ export function Products() {
         <div className="product-grid grid gap-6">
           <ProductCard
             name="Opervia Quote"
+            product="opervia_quote"
             status="Live Demo"
             tagline="Turn your spreadsheets into professional quotes."
             description="Try Opervia’s first public product demo with a sample project or your own spreadsheet."

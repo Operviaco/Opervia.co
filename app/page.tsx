@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { CookieSettings, TrackedLink } from "../analytics/components";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Calculator, ClipboardList, FileBarChart2,
   Layers3, Mail, MessageSquareText, RefreshCw, Workflow,
@@ -131,8 +133,8 @@ export default function Home() {
               <p>Have a business challenge or an idea for a better workflow? We&apos;d like to hear from you.</p>
             </div>
             <div className="contact-actions">
-              <a className="button button-light" href={emailLink}><Mail aria-hidden="true" size={18} /> Email Opervia <ArrowUpRight aria-hidden="true" size={17} /></a>
-              <a className="contact-email" href={emailLink}>{site.email}</a>
+              <TrackedLink className="button button-light" href={emailLink} analyticsEvent="contact_click" parameters={{ cta_location: "contact_section" }}><Mail aria-hidden="true" size={18} /> Email Opervia <ArrowUpRight aria-hidden="true" size={17} /></TrackedLink>
+              <TrackedLink className="contact-email" href={emailLink} analyticsEvent="contact_click" parameters={{ cta_location: "contact_section" }}>{site.email}</TrackedLink>
             </div>
           </div>
         </section>
@@ -144,9 +146,12 @@ export default function Home() {
             <nav aria-label="Footer">
               {navigation.map(({ label, href }) => <a href={href} key={href}>{label}</a>)}
             </nav>
-            <a href={emailLink}>{site.email}</a>
+            <TrackedLink href={emailLink} analyticsEvent="contact_click" parameters={{ cta_location: "footer" }}>{site.email}</TrackedLink>
           </div>
-          <p className="footer-copyright">© {new Date().getUTCFullYear()} {site.name}. All rights reserved.</p>
+          <div className="footer-copyright footer-legal">
+            <p>© {new Date().getUTCFullYear()} {site.name}. All rights reserved.</p>
+            <nav aria-label="Privacy"><Link href="/privacy">Privacy and cookies</Link><CookieSettings /></nav>
+          </div>
         </div>
       </footer>
     </div>

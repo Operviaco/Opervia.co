@@ -1,8 +1,11 @@
 import { ArrowUpRight, Check, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { ProductImpression, TrackedLink } from "../analytics/components";
+import type { ProductName } from "../analytics/contract";
 
 type ProductCardProps = {
   name: string;
+  product: ProductName;
   status: string;
   tagline: string;
   description: string;
@@ -14,6 +17,7 @@ type ProductCardProps = {
 
 export function ProductCard({
   name,
+  product,
   status,
   tagline,
   description,
@@ -23,7 +27,7 @@ export function ProductCard({
   children,
 }: ProductCardProps) {
   return (
-    <article className="product-card">
+    <ProductImpression product={product}>
       <div className="product-copy">
         <div className="product-meta">
           <div className="icon-tile"><Icon size={23} aria-hidden="true" /></div>
@@ -38,13 +42,13 @@ export function ProductCard({
           ))}
         </ul>
         <div className="product-actions">
-          <a className="button button-primary" href={demoUrl}>
+          <TrackedLink className="button button-primary" href={demoUrl} analyticsEvent="demo_click" parameters={{ product_name: product, cta_location: "products" }}>
             Try Free Demo <ArrowUpRight aria-hidden="true" size={16} />
-          </a>
+          </TrackedLink>
           <p>No account or credit card required.</p>
         </div>
       </div>
       <div className="product-preview">{children}</div>
-    </article>
+    </ProductImpression>
   );
 }

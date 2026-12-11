@@ -3,6 +3,8 @@ node_modules/
 out/
 .vercel/
 .env*
+!.env.example
+!/.env.production
 *.tsbuildinfo
 next-env.d.ts
 /shared/downloads/

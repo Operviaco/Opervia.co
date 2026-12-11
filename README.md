@@ -2,7 +2,7 @@
 
 Opervia is an independent software brand focused on practical, scalable business software. The homepage features Opervia Quote, the first public product demo, with a screenshot of its sample project. Contact links open the visitor’s email app with `arda@opervia.co` as the recipient.
 
-The site uses the Next.js App Router, TypeScript, Tailwind CSS, Lucide React, and Geist loaded locally through `next/font`. The public page and metadata routes are prerendered during the production build. The site requires no environment variables or application services.
+The site uses the Next.js App Router, TypeScript, Tailwind CSS, Lucide React, and Geist loaded locally through `next/font`. The public page and metadata routes are prerendered during the production build. The site runs without application services. Optional analytics requires production environment configuration.
 
 ## Local installation
 
@@ -78,3 +78,7 @@ tsconfig.json               TypeScript configuration
 ```
 
 To add a product, add a `ProductCard` in `components/products.tsx` and pass its screenshot or preview as a child. Verify the product’s public demo URL before publishing. Update `lib/site.ts` if the contact email or canonical domain changes.
+
+## Analytics
+
+See the [Opervia analytics guide](analytics/README.md) for event names, privacy, production environment setup, and Google Tag Assistant testing.

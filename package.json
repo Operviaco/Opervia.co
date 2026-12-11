@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
+    "test:analytics": "node --experimental-strip-types --test --test-isolation=none tests/analytics.test.mts",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

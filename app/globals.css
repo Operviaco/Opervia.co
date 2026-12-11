@@ -716,3 +716,13 @@
     .button { transition: none; }
   }
 }
+
+@layer components {
+  .footer-legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+  .footer .footer-legal a { font-size: inherit; }
+  .corporate-privacy { max-width: 48rem; }
+  .corporate-privacy h1 { font-size: clamp(2.2rem, 6vw, 3.75rem); }
+  .corporate-privacy h2 { margin-top: 1.65rem; font-size: 1.25rem; letter-spacing: -.025em; }
+  .corporate-privacy p { margin-top: .6rem; color: var(--color-muted); line-height: 1.65; }
+  .corporate-privacy p :is(a, button) { color: var(--color-accent); text-decoration: underline; }
+}

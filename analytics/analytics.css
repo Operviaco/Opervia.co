@@ -1,0 +1,65 @@
+.op-consent-banner,
+.op-consent-dialog {
+  --op-consent-ink: #142438;
+  --op-consent-muted: #52627a;
+  --op-consent-line: #dce4ee;
+  color: var(--op-consent-ink);
+  background: white;
+  border: 1px solid var(--op-consent-line);
+  border-radius: .55rem;
+  box-shadow: 0 10px 35px #14243824;
+}
+.op-consent-banner {
+  position: fixed;
+  z-index: 40;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  inset-inline: 1rem;
+  width: fit-content;
+  max-width: min(29rem, 100% - 2rem);
+  padding: .9rem 1rem;
+}
+.op-consent-banner h2, .op-consent-dialog h2 { font-size: 1rem; font-weight: 690; line-height: 1.35; }
+.op-consent-banner p, .op-consent-dialog p, .op-consent-dialog small {
+  color: var(--op-consent-muted);
+  font-size: .82rem;
+  line-height: 1.5;
+  margin-top: .3rem;
+}
+.op-consent-banner a { color: #4053ac; text-decoration: underline; text-underline-offset: .18em; }
+.op-consent-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+.op-consent-actions button {
+  min-height: 2.4rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--op-consent-line);
+  border-radius: .35rem;
+  font-size: .81rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+.op-consent-actions button:hover { background: #eef2f8; }
+.op-consent-actions .op-consent-primary { background: var(--op-consent-ink); color: white; border-color: var(--op-consent-ink); }
+.op-consent-actions .op-consent-primary:hover { background: #244060; }
+.op-consent-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(100% - 2rem, 28rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 1.1rem;
+  overflow: auto;
+}
+.op-consent-dialog::backdrop { background: #14243875; }
+.op-consent-dialog fieldset { border: 0; padding: 0; margin-top: 1rem; }
+.op-consent-dialog legend { font-size: .83rem; font-weight: 680; }
+.op-consent-dialog label { display: flex; align-items: start; gap: .55rem; padding-top: .7rem; font-size: .86rem; cursor: pointer; }
+.op-consent-dialog label span, .op-consent-dialog small { display: block; }
+.op-consent-dialog label input { margin-top: .28rem; accent-color: #4053ac; }
+.op-cookie-settings {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  text-align: left;
+}
+.op-cookie-settings:hover { text-decoration: underline; text-underline-offset: .22em; }
+.op-gtm-fallback { display: none; visibility: hidden; border: 0; }
