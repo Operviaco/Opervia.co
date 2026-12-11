@@ -1,54 +1,35 @@
-import { ArrowUpRight, Check, type LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { ProductImpression, TrackedLink } from "../analytics/components";
-import type { ProductName } from "../analytics/contract";
+import { productPath, type Product } from "../lib/catalog";
+import { ProductScreenshot } from "./product-screenshot";
 
-type ProductCardProps = {
-  name: string;
-  product: ProductName;
-  status: string;
-  tagline: string;
-  description: string;
-  capabilities: readonly string[];
-  icon: LucideIcon;
-  demoUrl: string;
-  children: ReactNode;
-};
+export function DemoLink({ product, className, location = "products" }: {
+  product: Product; className: string; location?: "products" | "showcase";
+}) {
+  if (!product.demoUrl) return null;
+  return <TrackedLink className={className} href={product.demoUrl} analyticsEvent="demo_click"
+    parameters={{ product_name: product.analyticsName, cta_location: location }}>
+    Try Live Demo <ArrowUpRight size={16} aria-hidden="true" />
+  </TrackedLink>;
+}
 
-export function ProductCard({
-  name,
-  product,
-  status,
-  tagline,
-  description,
-  capabilities,
-  icon: Icon,
-  demoUrl,
-  children,
-}: ProductCardProps) {
-  return (
-    <ProductImpression product={product}>
-      <div className="product-copy">
-        <div className="product-meta">
-          <div className="icon-tile"><Icon size={23} aria-hidden="true" /></div>
-          <span>{status}</span>
-        </div>
-        <h3>{name}</h3>
-        <p className="product-tagline">{tagline}</p>
-        <p>{description}</p>
-        <ul>
-          {capabilities.map((capability) => (
-            <li key={capability}><Check size={15} aria-hidden="true" />{capability}</li>
-          ))}
-        </ul>
-        <div className="product-actions">
-          <TrackedLink className="button button-primary" href={demoUrl} analyticsEvent="demo_click" parameters={{ product_name: product, cta_location: "products" }}>
-            Try Free Demo <ArrowUpRight aria-hidden="true" size={16} />
-          </TrackedLink>
-          <p>No account or credit card required.</p>
-        </div>
+export function ProductCard({ product }: { product: Product }) {
+  return <ProductImpression product={product.analyticsName}>
+    <div className="product-copy">
+      <p className="status"><span aria-hidden="true" />{product.status}</p>
+      <h3>{product.title}</h3>
+      <p className="product-tagline">{product.tagline}</p>
+      <p>{product.description}</p>
+      <ul className="feature-list">
+        {product.features.map((feature) => <li key={feature}><Check size={15} aria-hidden="true" />{feature}</li>)}
+      </ul>
+      <div className="actions">
+        <Link className="button button-secondary" href={productPath(product.slug)}>View Product <ArrowRight size={16} aria-hidden="true" /></Link>
+        <DemoLink className="button button-primary" product={product} />
       </div>
-      <div className="product-preview">{children}</div>
-    </ProductImpression>
-  );
+      {product.accessNote && <p className="small-copy">{product.accessNote}</p>}
+    </div>
+    <ProductScreenshot shot={product.screenshot} />
+  </ProductImpression>;
 }

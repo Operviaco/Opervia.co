@@ -19,12 +19,14 @@ export function Analytics({ id, campaigns, advertisingTags, origin, pages }: {
     initialize(id, campaigns, advertisingTags, origin, pathname, route);
     refreshConsent();
     setPage(pathname, route, origin);
-    const trackProduct = () => {
+    const trackRoute = () => {
       if (route?.page_type === "product" && route.product_name) trackEvent("product_view", { product_name: route.product_name }, { once: true });
+      if (route?.solution_name) trackEvent("solution_view", { solution_name: route.solution_name }, { once: true });
+      if (route?.showcase_name) trackEvent("showcase_view", { showcase_name: route.showcase_name }, { once: true });
     };
     // Consent may be granted after an initial landing-page visit.
-    const unsubscribe = subscribeConsent(trackProduct);
-    trackProduct();
+    const unsubscribe = subscribeConsent(trackRoute);
+    trackRoute();
     return unsubscribe;
   }, [id, campaigns, advertisingTags, origin, pages, pathname]);
 

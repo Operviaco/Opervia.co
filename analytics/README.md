@@ -1,6 +1,6 @@
 # Opervia measurement and consent
 
-This module is shared source for the independently deployed corporate site and Opervia Quote. Keep the `analytics/` directory and consent fallback route in sync across repositories. The module provides one container loader, consent model, and event contract. Each new app supplies its origin and an explicit route map in its root layout. Register fixed public product, tool, template, and CTA labels in `contract.ts` before adding call sites.
+This module is shared source for the independently deployed corporate site and Opervia Quote. Keep the consent runtime and fallback behavior consistent across repositories. The corporate deployment also registers portfolio-specific routes and events. The module provides one container loader, consent model, and event contract. Each new app supplies its origin and an explicit route map in its root layout. Register fixed public product, tool, template, and CTA labels in `contract.ts` before adding call sites.
 
 ## Enable it
 
@@ -21,7 +21,10 @@ Every event has `page_type`, an allowlisted `page_path` and canonical `page_loca
 | dataLayer event | When it fires | Additional parameters |
 | --- | --- | --- |
 | `opervia_page_view` | Once when an allowed route becomes active with analytics consent | `product_name` on Quote routes |
-| `product_view` | Quote card enters view on the corporate site or the Quote landing page becomes active | `product_name` |
+| `product_view` | A product card enters view or its detail page becomes active, once per route and product | `product_name` |
+| `solution_view` | A published solution detail page becomes active | `solution_name` |
+| `showcase_view` | A published showcase detail page becomes active | `showcase_name` |
+| `project_inquiry_started` | The visitor opens the prefilled inquiry email draft | `cta_location` |
 | `demo_click` | A visitor opens a real demo CTA | `product_name`, `cta_location` |
 | `demo_started` | The Quote workspace is ready, once per visit to that route | `product_name` |
 | `template_downloaded` | An example PDF, example workbook, or cost-items template download is initiated successfully | `template_type`, `cta_location`, `product_name` when applicable |
@@ -32,12 +35,12 @@ Every event has `page_type`, an allowlisted `page_path` and canonical `page_loca
 | `feedback_clicked` | The Quote feedback and early-access link is clicked | `product_name`, `cta_location` |
 | `contact_click` | A visitor opens an Opervia contact email link | `cta_location`, `product_name` when applicable |
 
-`tool_view`, `tool_started`, and `tool_completed` are reserved for registered standalone tools. They require `tool_name` and `tool_category`. `purchase_interest_clicked` requires `product_name` and `cta_location` and is reserved for a real purchase-interest CTA. The public Quote demo has no purchase flow. Loading example data and restoring a backup do not count as new quotations.
+`tool_view`, `tool_started`, and `tool_completed` are reserved for registered standalone tools. They require `tool_name` and `tool_category`. `purchase_interest_clicked` requires `product_name` and `cta_location` and is reserved for a real purchase-interest CTA. The public Quote demo has no purchase flow. No `project_inquiry_submitted` event is emitted because the site cannot observe delivery by an email client. Loading example data and restoring a backup do not count as new quotations.
 
-Quote uses `product_name=opervia_quote`. Page types are `corporate`, `product`, `workspace`, `privacy`, `tool`, and `templates`. The runtime accepts only registered parameter values.
+Quote uses `product_name=opervia_quote`. Page types are `corporate`, `product`, `workspace`, `privacy`, `tool`, `templates`, `solution`, `showcase`, and `contact`. The runtime accepts only registered parameter values.
 
 - Template types are `cost_items_xlsx`, `sample_quote_xlsx`, and `sample_quote_pdf`.
-- CTA locations are `products`, `header`, `hero`, `footer`, `final_cta`, `contact_section`, `privacy`, `examples`, `import_dialog`, `help_dialog`, `export_dialog`, `workspace`, and `saved_quotations`.
+- CTA locations are `products`, `header`, `hero`, `footer`, `final_cta`, `contact_section`, `privacy`, `examples`, `import_dialog`, `help_dialog`, `export_dialog`, `workspace`, `saved_quotations`, `showcase`, and `contact_page`.
 - `creation_method` is `new` or `duplicate`. `import_format` is `xlsx` or `csv`. `export_type` is `customer` or `internal`. Tool categories are `calculator`, `utility`, and `converter`.
 
 The allowlist drops additional fields including filenames, quotations, totals, margins, free text, and all customer information. The dismissible choice interface and privacy pages allow visitors to change consent.
@@ -46,7 +49,7 @@ The allowlist drops additional fields including filenames, quotations, totals, m
 
 1. Inspect currently published tags in **GTM-WJ5C96R2**. The application code has no pre-existing GA4 tags. Before enabling the container, remove duplicate GA4 configurations and review any All Pages, History Change, click, form, and Custom HTML tags. Prohibit DOM scraping, page search fields, raw URLs, click URLs, and enhanced conversions on the Quote workspace.
 2. Create one Google tag for your existing GA4 web stream. Use the same Measurement ID for all Opervia subdomains and use automatic cookie domain for `opervia.co`. Turn off the tag's automatic page view and GA4 Enhanced Measurement page changes. Disable Enhanced Measurement that sends outbound links, form submissions, file downloads, or user-entered search query data. Configure one GA4 **page_view** event tag on the custom event `opervia_page_view`. Map the supplied safe `page_location` and blank `page_referrer` on the Google tag and GA4 event tags. Use the approved campaign fields as campaign parameters where appropriate. Do not map the browser's Page URL, Referrer, or Click URL variables.
-3. Create Data Layer Variables for required fields and add exact custom-event triggers for the supported interaction events. Give GA4 tags an additional **analytics_storage** consent requirement. Create GA4 custom dimensions only for the standardized labels needed in reporting.
+3. Create Data Layer Variables for required fields and add exact custom-event triggers for the supported interaction events. For the corporate redesign, add `solution_name` and `showcase_name` and map them only on their respective view events. Map the inquiry CTA location on `project_inquiry_started` and omit link URL, link text, email draft data, and all form variables. Give GA4 tags an additional **analytics_storage** consent requirement. Create GA4 custom dimensions only for the standardized labels needed in reporting.
 4. Google Ads conversion tags and a Conversion Linker can be configured with real account values when an action is selected for advertising measurement. Require **ad_storage** and **ad_user_data** for Ads measurement. Require **ad_personalization** for any personalization tags and leave those tags unconfigured unless you have a clear use for them. Select and count each conversion once in Ads. For the same conversion action, use either a native Ads tag or a GA4 key-event import.
 5. Use one GA4 property and web stream to maintain visitor attribution across the shared Opervia cookie domain. There is no separate application identity or tracking ID. Review cross-domain settings only if a product moves to a different registrable domain.
 

@@ -229,7 +229,7 @@ export function trackEvent<E extends EventName>(event: E, input: EventPayloads[E
   if (!w || !state?.started || state.failed || !state.choice || !state.page || !eventAllowed(event, state.choice)) return false;
   const fields = cleanEvent(event, input);
   if (!fields) return false;
-  const key = `${event}:${fields.product_name ?? fields.tool_name ?? ""}`;
+  const key = `${event}:${fields.product_name ?? fields.tool_name ?? fields.solution_name ?? fields.showcase_name ?? ""}`;
   if (options?.once && state.seen.has(key)) return false;
   if (options?.once) state.seen.add(key);
   dataLayer(w).push({ event, ...pageParameters(state, state.page), ...fields });

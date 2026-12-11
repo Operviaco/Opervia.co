@@ -48,3 +48,17 @@ test("campaign fields preserve only enumerated sources, media, and approved name
   assert.deepEqual(cleanAttribution(values, campaigns), { utm_source: "google", utm_medium: "cpc", utm_campaign: "dec_launch" });
   assert.deepEqual(cleanAttribution(new URLSearchParams("utm_source=google&utm_source=linkedin&utm_campaign=unknown"), campaigns), {});
 });
+
+test("portfolio events accept only registered slugs and exclude inquiry content", () => {
+  assert.deepEqual(cleanEvent("solution_view", { solution_name: "workflow-automation", email: "private@example.test" }), {
+    solution_name: "workflow-automation",
+  });
+  assert.deepEqual(cleanEvent("showcase_view", { showcase_name: "spreadsheet-to-quotation" }), {
+    showcase_name: "spreadsheet-to-quotation",
+  });
+  assert.equal(cleanEvent("showcase_view", { showcase_name: "private-project" }), null);
+  assert.deepEqual(cleanEvent("project_inquiry_started", {
+    cta_location: "contact_page", subject: "Private project", body: "Confidential requirements",
+  }), { cta_location: "contact_page" });
+  assert.equal(eventAllowed("project_inquiry_started", { analytics: false, ads: true, personalization: false }), false);
+});

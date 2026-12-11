@@ -1,3 +1,5 @@
+import { showcaseSlugs, solutionSlugs, type ShowcaseSlug, type SolutionSlug } from "../lib/catalog-ids.ts";
+
 export const consentCookie = "opervia_consent";
 export const attributionCookie = "opervia_attribution";
 export const consentEvent = "opervia:consent";
@@ -40,16 +42,18 @@ export function cookieValue(header: string, name: string) {
   return header.split(/;\s*/).find((part) => part.startsWith(name + "="))?.slice(name.length + 1);
 }
 
-export const pageTypes = ["corporate", "product", "workspace", "privacy", "tool", "templates"] as const;
+export const pageTypes = ["corporate", "product", "workspace", "privacy", "tool", "templates", "solution", "showcase", "contact"] as const;
 export type PageType = typeof pageTypes[number];
-export type PageDefinition = Readonly<{ page_type: PageType; product_name?: ProductName }>;
+export type PageDefinition = Readonly<{ page_type: PageType; product_name?: ProductName; solution_name?: SolutionSlug; showcase_name?: ShowcaseSlug }>;
 export type AnalyticsPages = Readonly<Record<string, PageDefinition>>;
 
 const values = {
   product_name: ["opervia_quote"],
+  solution_name: solutionSlugs,
+  showcase_name: showcaseSlugs,
   tool_category: ["calculator", "utility", "converter"],
   template_type: ["cost_items_xlsx", "sample_quote_xlsx", "sample_quote_pdf"],
-  cta_location: ["products", "header", "hero", "footer", "final_cta", "contact_section", "privacy", "examples", "import_dialog", "help_dialog", "export_dialog", "workspace", "saved_quotations"],
+  cta_location: ["products", "header", "hero", "footer", "final_cta", "contact_section", "privacy", "examples", "import_dialog", "help_dialog", "export_dialog", "workspace", "saved_quotations", "showcase", "contact_page"],
   creation_method: ["new", "duplicate"],
   import_format: ["xlsx", "csv"],
   export_type: ["customer", "internal"],
@@ -66,6 +70,9 @@ type Location = Pick<PayloadFields, "cta_location">;
 type ToolField = Pick<PayloadFields, "tool_name" | "tool_category">;
 export type EventPayloads = {
   product_view: ProductField;
+  solution_view: Pick<PayloadFields, "solution_name">;
+  showcase_view: Pick<PayloadFields, "showcase_name">;
+  project_inquiry_started: Location;
   demo_click: ProductField & Location;
   demo_started: ProductField;
   tool_view: ToolField;
@@ -83,6 +90,9 @@ export type EventPayloads = {
 export type EventName = keyof EventPayloads;
 const fields = {
   product_view: ["product_name"],
+  solution_view: ["solution_name"],
+  showcase_view: ["showcase_name"],
+  project_inquiry_started: ["cta_location"],
   demo_click: ["product_name", "cta_location"],
   demo_started: ["product_name"],
   tool_view: ["tool_name", "tool_category"],
@@ -141,7 +151,7 @@ export function cleanAttribution(params: URLSearchParams, campaigns: ReadonlySet
 }
 
 export const eventFieldDefaults = {
-  product_name: null, tool_name: null, tool_category: null, template_type: null, cta_location: null,
+  product_name: null, solution_name: null, showcase_name: null, tool_name: null, tool_category: null, template_type: null, cta_location: null,
   creation_method: null, import_format: null, export_type: null,
   utm_source: null, utm_medium: null, utm_campaign: null,
 } as const;

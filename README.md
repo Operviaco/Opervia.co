@@ -1,84 +1,77 @@
-# Opervia
+# Opervia corporate website
 
-Opervia is an independent software brand focused on practical, scalable business software. The homepage features Opervia Quote, the first public product demo, with a screenshot of its sample project. Contact links open the visitor’s email app with `arda@opervia.co` as the recipient.
+Opervia is an independent software development company. The site presents custom development capabilities, products, and working software walkthroughs. Opervia Quote runs independently at [quote.opervia.co](https://quote.opervia.co).
 
-The site uses the Next.js App Router, TypeScript, Tailwind CSS, Lucide React, and Geist loaded locally through `next/font`. The public page and metadata routes are prerendered during the production build. The site runs without application services. Optional analytics requires production environment configuration.
+## Run locally
 
-## Local installation
-
-Use Node.js 22 or 24 and npm. From the project root, install the versions recorded in `package-lock.json`.
+Use Node.js 22 or 24 and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The development server reloads as you edit the source.
-
-## Development and production commands
+Open [http://localhost:3000](http://localhost:3000).
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Run the local Next.js development server. |
-| `npm run lint` | Check the project with ESLint and fail on warnings. |
+| `npm run dev` | Start the development server. |
+| `npm run lint` | Run ESLint with warnings treated as errors. |
 | `npm run typecheck` | Generate Next.js route types and check TypeScript. |
-| `npm run build` | Create the optimized production build and check TypeScript. |
-| `npm run start` | Serve the existing production build. |
+| `npm run test:analytics` | Test the event contract, approved attribution, and consent rules. |
+| `npm run build` | Create and validate the optimized production build. |
+| `npm run start` | Serve the production build locally. |
 
-To verify and serve the production version locally, run the commands below in order.
+## Public routes
 
-```sh
-npm ci
-npm run lint
-npm run typecheck
-npm run build
-npm run start
-```
+| Route | Content |
+| --- | --- |
+| `/` | Company overview, business problems, solutions, featured product, and process. |
+| `/solutions` | Solution index. |
+| `/solutions/business-management`, `/solutions/workflow-automation`, `/solutions/business-intelligence`, `/solutions/custom-software`, `/solutions/industry-specific` | Development capabilities, example workflows, and related work. |
+| `/products`, `/products/opervia-quote` | Product index and live demo details. |
+| `/showcase`, `/showcase/spreadsheet-to-quotation` | Showcase index and the working Quote walkthrough. |
+| `/about`, `/contact`, `/privacy`, `/terms` | Company information, inquiry, privacy, and website terms. |
 
-## Deploy from GitHub to Vercel
-
-1. Commit the source files, `package.json`, and `package-lock.json` to the GitHub repository. Keep dependencies, generated builds, and local environment files out of Git.
-2. In Vercel, choose **Add New → Project** and import the GitHub repository. Use the directory containing `package.json` as the project root.
-3. Choose the **Next.js** framework preset and select Node.js 24.x. Set the install command to `npm ci`, use `npm run build` for the build command, and leave the output directory at the framework default. This project requires no environment variables.
-4. Deploy and check the Vercel-provided URL before attaching the production domain. For subsequent changes, test the Vercel Preview deployment from a GitHub pull request before merging into the configured production branch.
-5. Check the homepage at desktop, tablet, and phone widths. Test the anchor navigation, mobile menu, and all email links, which should target `mailto:arda@opervia.co`. Confirm Opervia Quote is marked as upcoming. Verify that `/icon.svg`, `/robots.txt`, `/sitemap.xml`, and `/opengraph-image` load on the deployment, and that the canonical and social URLs reference `https://opervia.co`.
-
-## Configure opervia.co
-
-1. In the Vercel project, open **Settings → Domains**, add `opervia.co`, and assign it to the production deployment.
-2. At your DNS provider, enter the record shown for the domain in Vercel. Preserve existing email-related records, including MX and any SPF, DKIM, and DMARC TXT records.
-3. If you want `www.opervia.co` to work, add it in Vercel, create the DNS record Vercel shows, and set it to redirect to `opervia.co`. The site already uses `https://opervia.co` as its canonical origin.
-4. Once Vercel verifies DNS and issues the TLS certificate, open [https://opervia.co](https://opervia.co). Repeat the preview checks on the live domain, including HTTPS and any configured redirect.
+Homepage section anchors for solutions, products, approach, about, and contact still work. Unknown slugs return a 404. Tools, resources, templates, and guides are reserved for Phase 2. Add their pages and tests alongside real working entries before exposing those areas in navigation or the sitemap.
 
 ## Project structure
 
-```text
-app/
-  page.tsx                 Home page sections and footer
-  layout.tsx               Root layout, Geist, and SEO metadata
-  globals.css              Tailwind theme and responsive styles
-  opengraph-image.tsx       Social sharing image
-  robots.ts                /robots.txt
-  sitemap.ts               /sitemap.xml
-components/
-  site-header.tsx          Navigation and mobile menu
-  wordmark.tsx             Brand symbol and wordmark lockup
-  workspace-concept.tsx    HTML/CSS workspace illustration
-  products.tsx             Products section and live demo showcase
-  product-card.tsx         Shared product card and demo link
-  illustration-caption.tsx Label for static product previews
-lib/
-  site.ts                  Brand, canonical URL, email, and navigation
-public/
-  icon.svg                 Shared SVG brand symbol and favicon
-  products/                Product screenshots
-eslint.config.mjs           Next.js ESLint configuration
-postcss.config.mjs          Tailwind CSS integration
-tsconfig.json               TypeScript configuration
-```
+- `app/` contains the App Router pages, render-time metadata, sitemap, robots, social card, and consent-gated GTM fallback.
+- `lib/catalog.ts` contains typed solution, product, showcase, tool, and resource registries. `lib/catalog-ids.ts` defines approved slugs shared by routing and analytics.
+- `lib/site.ts` supplies branding, primary navigation, and contact links. `lib/seo.ts` and `lib/site-analytics.ts` centralize metadata and the allowlisted analytics route map.
+- `components/` contains the responsive shell, breadcrumb trail, reusable cards, screenshots, approach, and inquiry call to action.
+- `analytics/` contains the existing consent model, GTM runtime, event definitions, privacy copy, and setup documentation.
+- `public/` contains the brand symbol and genuine product media.
 
-To add a product, add a `ProductCard` in `components/products.tsx` and pass its screenshot or preview as a child. Verify the product’s public demo URL before publishing. Update `lib/site.ts` if the contact email or canonical domain changes.
+To publish a product or showcase, register its slug and complete content, add genuine screenshots, link it to relevant solutions, and verify its demo URL. Catalog-driven routes, metadata, and sitemap entries are generated on build. Use the **Client Project** status only for completed work with permission to publish.
+
+## Contact
+
+The contact page opens a prefilled draft to `arda@opervia.co` in the visitor’s email client. The address is visible for visitors without a configured mail app. The website has no submission endpoint, stores no inquiry, and cannot verify sending or delivery. The privacy page explains the distinction between starting a draft and emailing Opervia.
+
+## Environment variables
+
+See [.env.example](.env.example). No secret is required to render the site.
+
+| Key | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_GTM_ID` | Production container. `.env.production` supplies the approved `GTM-WJ5C96R2`. |
+| `NEXT_PUBLIC_GTM_CAMPAIGNS` | Optional comma-separated campaign slugs approved for attribution. |
+| `NEXT_PUBLIC_GTM_AD_TAGS_ENABLED` | Defaults off. Enable only after verifying actual advertising tags and their consent checks. |
+| `GOOGLE_SITE_VERIFICATION` | Optional Search Console HTML meta-tag token for a URL-prefix property. Keep an existing verified property and method if already configured. |
+
+## Vercel review and deployment
+
+1. Use a GitHub review branch and a Vercel Preview deployment after review access has been arranged. Select the Next.js framework, Node.js 24.x, `npm ci` to install, and `npm run build` to build.
+2. Verify catalog routes, the real Quote demo, desktop and mobile navigation, the email draft, metadata, and consent behavior. Review the updated analytics mapping with the site owner before approving production.
+3. Release to the existing corporate Vercel project only after the redesign and analytics configuration are approved. The canonical origin remains `https://opervia.co`. The Quote deployment remains independent. Domain setup, when needed, is under Vercel **Settings → Domains**. Preserve current email-related DNS records.
+4. In Search Console, verify the URL-prefix property through the configured ownership method and submit `https://opervia.co/sitemap.xml` after launch.
 
 ## Analytics
 
-See the [Opervia analytics guide](analytics/README.md) for event names, privacy, production environment setup, and Google Tag Assistant testing.
+See the [Opervia analytics guide](analytics/README.md) for consent, event names, GTM configuration, and Google Tag Assistant checks.
+
+See [GA4 manual configuration](analytics/GA4-SETUP.md) and [Search Console setup](SEARCH-CONSOLE.md) for the two-domain release procedure.
+
+The [Phase 1 production readiness report](PRODUCTION-READINESS.md) lists the verified checks and approval gates.
