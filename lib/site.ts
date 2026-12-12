@@ -22,7 +22,3 @@ export const navigation = [
 ];
 
 export const emailLink = `mailto:${site.email}`;
-
-export const inquiryLink = `${emailLink}?subject=${encodeURIComponent("Opervia project inquiry")}&body=${encodeURIComponent(
-  "Hello Opervia,\n\nI'd like to discuss a software project.\n\nName and company:\nIndustry:\nProcess or challenge:\nSoftware or tools in use:\nWhat a better result would look like:\nBudget (optional):\nTimeline (optional):\n",
-)}`;

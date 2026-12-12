@@ -18,6 +18,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run dev` | Start the development server. |
 | `npm run lint` | Run ESLint with warnings treated as errors. |
 | `npm run typecheck` | Generate Next.js route types and check TypeScript. |
+| `npm run test:contact` | Test validation, rate limiting, bot protection, and email delivery handling with mocked providers. |
 | `npm run test:tools` | Test calculator formulas, validation, formatting, exports, and tool events. |
 | `npm run test:analytics` | Test the event contract, approved attribution, and consent rules. |
 | `npm run build` | Create and validate the optimized production build. |
@@ -51,7 +52,7 @@ To publish a product or working demo, register its slug and complete content, ad
 
 ## Contact
 
-The contact page opens a prefilled draft to `arda@opervia.co` in the visitor’s email client. The address is visible for visitors without a configured mail app. The website has no submission endpoint, stores no inquiry, and cannot verify sending or delivery. The privacy page explains the distinction between starting a draft and emailing Opervia.
+The contact page offers direct email to `arda@opervia.co` and a server-side form at `/api/contact`. Live delivery is gated by configuration and approval. See [contact setup](CONTACT-SETUP.md) for Resend, Turnstile, distributed rate limiting, and the no-send private preview.
 
 ## Environment variables
 

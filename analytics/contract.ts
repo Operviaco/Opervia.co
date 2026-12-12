@@ -72,6 +72,7 @@ export type EventPayloads = {
   solution_view: Pick<PayloadFields, "solution_name">;
   showcase_view: Pick<PayloadFields, "showcase_name">;
   project_inquiry_started: Location;
+  project_inquiry_submitted: Location;
   demo_click: Location & Partial<ProductField & ShowcaseField & ToolField> & (ProductField | ShowcaseField);
   demo_started: ProductField;
   tool_view: ToolField;
@@ -92,6 +93,7 @@ const fields = {
   solution_view: ["solution_name"],
   showcase_view: ["showcase_name"],
   project_inquiry_started: ["cta_location"],
+  project_inquiry_submitted: ["cta_location"],
   demo_click: ["cta_location"],
   demo_started: ["product_name"],
   tool_view: ["tool_name", "tool_category"],
