@@ -21,6 +21,7 @@ For each row below, use **GTM → Variables → User-Defined Variables → New �
 | `product_name` | Registered product label such as `opervia_quote`. |
 | `solution_name`, `showcase_name` | Registered corporate catalog slugs. |
 | `cta_location` | Registered location label. |
+| `tool_name`, `tool_category` | Published calculator slug and fixed category. |
 | `template_type`, `creation_method`, `import_format`, `export_type` | Fixed application labels for the action. |
 | `utm_source`, `utm_medium`, `utm_campaign` | Optional approved attribution labels. Map them to GA4's `campaign_source`, `campaign_medium`, and `campaign_name` respectively if campaign reporting is needed. |
 
@@ -40,9 +41,13 @@ Keep data-layer paths and variables exact. Avoid GTM built-ins for Page URL, Ref
 | `solution_view` | `solution_view` | Corporate solution detail | `solution_name` |
 | `product_view` | `product_view` | Corporate product cards/detail and Quote landing | `product_name` |
 | `showcase_view` | `showcase_view` | Corporate showcase detail | `showcase_name` |
-| `demo_click` | `demo_click` | Both sites’ live demo links | `product_name`, `cta_location` |
-| `project_inquiry_started` | `project_inquiry_started` | Corporate prefilled email draft link | `cta_location` |
-| `contact_click` | `contact_click` | Direct contact email links on either site | `cta_location`, `product_name` on Quote |
+| `demo_click` | `demo_click` | Both sites’ live demo links | `product_name` or `showcase_name`, `cta_location`, and tool identifiers when available |
+| `project_inquiry_started` | `project_inquiry_started` | First interaction with the live contact form | `cta_location` |
+| `project_inquiry_submitted` | `project_inquiry_submitted` | Successful live server response after Resend accepts the internal notification | `cta_location` |
+| `contact_click` | `contact_click` | Direct contact links and calculator project inquiry CTA | `cta_location`, product or tool identifiers when available |
+| `tool_view` | `tool_view` | Published calculator route | `tool_name`, `tool_category` |
+| `tool_started` | `tool_started` | First eligible calculator interaction | `tool_name`, `tool_category` |
+| `tool_completed` | `tool_completed` | First valid committed calculation, copy, or download | `tool_name`, `tool_category` |
 | `demo_started` | `demo_started` | Quote workspace becomes ready | `product_name` |
 | `template_downloaded` | `template_downloaded` | Quote’s sample cost workbook, sample quote workbook, or sample PDF downloads | `product_name`, `cta_location`, `template_type` |
 | `quotation_created` | `quotation_created` | New or duplicated draft in Quote | `product_name`, `cta_location`, `creation_method` |
@@ -51,7 +56,7 @@ Keep data-layer paths and variables exact. Avoid GTM built-ins for Page URL, Ref
 | `pdf_exported` | `pdf_exported` | Quote generates a customer PDF | `product_name`, `cta_location` |
 | `feedback_clicked` | `feedback_clicked` | Quote feedback and early-access email link | `product_name`, `cta_location` |
 
-The email draft click measures intent. The website has no email delivery confirmation, so leave `project_inquiry_submitted` unconfigured. Leave `tool_view`, `tool_started`, `tool_completed`, and `purchase_interest_clicked` unconfigured until their functionality exists. Product and corporate events from the redesigned corporate site become testable on the canonical domain after that release. Development and noncanonical Vercel preview origins intentionally disable the live container.
+The submitted event measures internal notification acceptance. The direct email alternative emits only a contact click. The private preview emits no inquiry events. Map the three tool events when the tool routes go live. Leave `purchase_interest_clicked` unconfigured until the purchase flow exists. Product and corporate events from the redesigned corporate site become testable on the canonical domain after that release. Development and noncanonical Vercel preview origins intentionally disable the live container.
 
 ## 4. Test and register reporting fields
 

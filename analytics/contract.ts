@@ -1,3 +1,4 @@
+import { toolRegistry, toolSlugs, type ToolSlug } from "../lib/tools/ids.ts";
 import { showcaseSlugs, solutionSlugs, type ShowcaseSlug, type SolutionSlug } from "../lib/catalog-ids.ts";
 
 export const consentCookie = "opervia_consent";
@@ -44,7 +45,7 @@ export function cookieValue(header: string, name: string) {
 
 export const pageTypes = ["corporate", "product", "workspace", "privacy", "tool", "templates", "solution", "showcase", "contact"] as const;
 export type PageType = typeof pageTypes[number];
-export type PageDefinition = Readonly<{ page_type: PageType; product_name?: ProductName; solution_name?: SolutionSlug; showcase_name?: ShowcaseSlug }>;
+export type PageDefinition = Readonly<{ page_type: PageType; product_name?: ProductName; solution_name?: SolutionSlug; showcase_name?: ShowcaseSlug; tool_name?: ToolSlug; tool_category?: ToolCategory }>;
 export type AnalyticsPages = Readonly<Record<string, PageDefinition>>;
 
 const values = {
@@ -53,7 +54,7 @@ const values = {
   showcase_name: showcaseSlugs,
   tool_category: ["calculator", "utility", "converter"],
   template_type: ["cost_items_xlsx", "sample_quote_xlsx", "sample_quote_pdf"],
-  cta_location: ["products", "header", "hero", "footer", "final_cta", "contact_section", "privacy", "examples", "import_dialog", "help_dialog", "export_dialog", "workspace", "saved_quotations", "showcase", "contact_page"],
+  cta_location: ["products", "header", "hero", "footer", "final_cta", "contact_section", "privacy", "examples", "import_dialog", "help_dialog", "export_dialog", "workspace", "saved_quotations", "showcase", "contact_page", "tool_cta"],
   creation_method: ["new", "duplicate"],
   import_format: ["xlsx", "csv"],
   export_type: ["customer", "internal"],
@@ -61,11 +62,9 @@ const values = {
 export type ProductName = typeof values.product_name[number];
 type ToolCategory = typeof values.tool_category[number];
 
-// Register fixed public slugs and categories here when a standalone tool ships.
-const toolRegistry = {} as const satisfies Record<string, ToolCategory>;
-type ToolName = keyof typeof toolRegistry;
-type PayloadFields = { [Key in keyof typeof values]: typeof values[Key][number] } & { tool_name: ToolName };
+type PayloadFields = { [Key in keyof typeof values]: typeof values[Key][number] } & { tool_name: ToolSlug };
 type ProductField = Pick<PayloadFields, "product_name">;
+type ShowcaseField = Pick<PayloadFields, "showcase_name">;
 type Location = Pick<PayloadFields, "cta_location">;
 type ToolField = Pick<PayloadFields, "tool_name" | "tool_category">;
 export type EventPayloads = {
@@ -73,7 +72,8 @@ export type EventPayloads = {
   solution_view: Pick<PayloadFields, "solution_name">;
   showcase_view: Pick<PayloadFields, "showcase_name">;
   project_inquiry_started: Location;
-  demo_click: ProductField & Location;
+  project_inquiry_submitted: Location;
+  demo_click: Location & Partial<ProductField & ShowcaseField & ToolField> & (ProductField | ShowcaseField);
   demo_started: ProductField;
   tool_view: ToolField;
   tool_started: ToolField;
@@ -85,7 +85,7 @@ export type EventPayloads = {
   pdf_exported: ProductField & Location;
   feedback_clicked: ProductField & Location;
   purchase_interest_clicked: ProductField & Location;
-  contact_click: Location & Partial<ProductField>;
+  contact_click: Location & Partial<ProductField & ToolField>;
 };
 export type EventName = keyof EventPayloads;
 const fields = {
@@ -93,7 +93,8 @@ const fields = {
   solution_view: ["solution_name"],
   showcase_view: ["showcase_name"],
   project_inquiry_started: ["cta_location"],
-  demo_click: ["product_name", "cta_location"],
+  project_inquiry_submitted: ["cta_location"],
+  demo_click: ["cta_location"],
   demo_started: ["product_name"],
   tool_view: ["tool_name", "tool_category"],
   tool_started: ["tool_name", "tool_category"],
@@ -120,14 +121,27 @@ export function cleanEvent(event: EventName, input: unknown) {
   const result: Partial<Record<keyof PayloadFields, string>> = {};
   for (const field of fields[event]) {
     const value = data[field];
-    const allowed: readonly string[] = field === "tool_name" ? Object.keys(toolRegistry) : values[field];
+    const allowed: readonly string[] = field === "tool_name" ? toolSlugs : values[field];
     if (typeof value !== "string" || !allowed.includes(value)) return null;
     result[field] = value;
   }
   if ((event === "contact_click" || event === "template_downloaded") && typeof data.product_name === "string" && (values.product_name as readonly string[]).includes(data.product_name)) {
     result.product_name = data.product_name;
   }
-  if (result.tool_name && (toolRegistry as Record<string, ToolCategory>)[result.tool_name] !== result.tool_category) return null;
+  if (event === "demo_click") {
+    if (data.product_name === "opervia_quote") result.product_name = data.product_name;
+    if (typeof data.showcase_name === "string" && (showcaseSlugs as readonly string[]).includes(data.showcase_name)) {
+      result.showcase_name = data.showcase_name;
+    }
+    if (!result.product_name && !result.showcase_name) return null;
+  }
+  if ((event === "demo_click" || event === "contact_click") && result.cta_location === "tool_cta"
+    && typeof data.tool_name === "string" && Object.hasOwn(toolRegistry, data.tool_name)
+    && toolRegistry[data.tool_name as ToolSlug] === data.tool_category) {
+    result.tool_name = data.tool_name;
+    result.tool_category = toolRegistry[data.tool_name as ToolSlug];
+  }
+  if (result.tool_name && toolRegistry[result.tool_name as ToolSlug] !== result.tool_category) return null;
   return result;
 }
 

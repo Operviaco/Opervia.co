@@ -1,3 +1,4 @@
+import { toolPath, toolSlugs } from "./tools/ids";
 import type { ProductName } from "../analytics/contract";
 import {
   productSlugs, showcaseSlugs, solutionSlugs,
@@ -94,15 +95,22 @@ const productContent: Record<ProductSlug, Omit<Product, "slug">> = {
 
 export const products: readonly Product[] = productSlugs.map((slug) => ({ slug, ...productContent[slug] }));
 
+type DemoRuntime = {
+  launchUrl: string;
+  sampleData: string;
+  storage: string;
+  scope: string;
+};
+
 export type ShowcaseEntry = Item & {
   slug: ShowcaseSlug;
-  status: ProjectStatus;
+  status: "Live Demo";
   category: string;
   problem: string;
   solution: string;
   features: readonly string[];
   screenshots: readonly Screenshot[];
-  demoUrl?: string;
+  demo: DemoRuntime;
   industries: readonly string[];
   relatedSolutions: readonly SolutionSlug[];
   relatedProduct?: ProductSlug;
@@ -119,7 +127,12 @@ const showcaseContent: Record<ShowcaseSlug, Omit<ShowcaseEntry, "slug">> = {
     solution: "Opervia Quote keeps cost entry, pricing decisions, and document export in one browser-based workspace. Its customer documents exclude internal costs and margin details.",
     features: productContent["opervia-quote"].features,
     screenshots: [productContent["opervia-quote"].screenshot],
-    demoUrl: productContent["opervia-quote"].demoUrl,
+    demo: {
+      launchUrl: "https://quote.opervia.co/app?sample=1",
+      sampleData: "Start with a synthetic sample project or enter your own estimates.",
+      storage: "Estimates and project data stay in your browser. Export a copy before clearing browser storage.",
+      scope: "This demo runs in a single browser workspace. Team collaboration, account permissions, and durable shared storage are outside its scope.",
+    },
     industries: ["Professional services", "Contracting", "Project-based operations"],
     relatedSolutions: ["custom-software", "workflow-automation", "business-intelligence"],
     relatedProduct: "opervia-quote",
@@ -133,21 +146,16 @@ const showcaseContent: Record<ShowcaseSlug, Omit<ShowcaseEntry, "slug">> = {
 
 export const showcases: readonly ShowcaseEntry[] = showcaseSlugs.map((slug) => ({ slug, ...showcaseContent[slug] }));
 
-export type Tool = Item & { slug: string; category: string };
-export type Resource = Item & { slug: string; kind: "template" | "guide" };
-// Add entries alongside their working routes when Phase 2 content is ready.
-export const tools: readonly Tool[] = [];
-export const resources: readonly Resource[] = [];
-
 export const solutionPath = (slug: SolutionSlug) => `/solutions/${slug}` as const;
 export const productPath = (slug: ProductSlug) => `/products/${slug}` as const;
 export const showcasePath = (slug: ShowcaseSlug) => `/showcase/${slug}` as const;
 
 export const corePages = [
-  "/", "/solutions", "/products", "/showcase", "/about", "/contact", "/privacy", "/terms",
+  "/", "/solutions", "/products", "/showcase", "/about", "/contact", "/privacy", "/terms", "/tools", "/resources",
 ] as const;
 export const publicPaths = [
   ...corePages,
+  ...toolSlugs.map(toolPath),
   ...solutions.map(({ slug }) => solutionPath(slug)),
   ...products.map(({ slug }) => productPath(slug)),
   ...showcases.map(({ slug }) => showcasePath(slug)),

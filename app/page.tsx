@@ -5,6 +5,8 @@ import { BusinessProblemSection } from "../components/business-problems";
 import { ProductCard } from "../components/product-card";
 import { ProductScreenshot } from "../components/product-screenshot";
 import { ProjectInquiryCTA } from "../components/project-inquiry";
+import { ToolCards } from "../components/tools/tool-cards";
+import { tools } from "../lib/tools/catalog";
 import { SolutionCards } from "../components/solution-card";
 import { products, showcasePath, showcases } from "../lib/catalog";
 import { site } from "../lib/site";
@@ -45,8 +47,8 @@ export default function Home() {
     <section className="section" id="products" aria-labelledby="products-title">
       <div className="shell">
         <div className="section-heading heading-with-link">
-          <div><p className="eyebrow">Products and Showcase</p><h2 id="products-title">Explore our work</h2></div>
-          <Link className="text-link" href="/showcase">View the showcase <ArrowRight size={17} aria-hidden="true" /></Link>
+          <div><p className="eyebrow">Products and Live Demos</p><h2 id="products-title">Explore our work</h2></div>
+          <Link className="text-link" href="/showcase">Explore Live Demos <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
         <div className="stack-cards">{products.map((product) => <ProductCard key={product.slug} product={product} />)}</div>
         <Link className="text-link showcase-inline" href={showcasePath(showcases[0].slug)}>
@@ -54,6 +56,14 @@ export default function Home() {
         </Link>
       </div>
     </section>
+
+    <section className="section section-tint" id="free-tools" aria-labelledby="free-tools-title"><div className="shell">
+      <div className="section-heading heading-with-link">
+        <div><h2 id="free-tools-title">Free Business Tools</h2><p>Run the numbers on automation, project estimates, and employment costs.</p></div>
+        <Link className="text-link" href="/tools">Explore All Free Tools <ArrowRight size={17} aria-hidden="true" /></Link>
+      </div>
+      <ToolCards tools={tools.filter((tool) => tool.featured)} />
+    </div></section>
 
     <Approach />
 

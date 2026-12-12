@@ -22,6 +22,7 @@ export function Analytics({ id, campaigns, advertisingTags, origin, pages }: {
     const trackRoute = () => {
       if (route?.page_type === "product" && route.product_name) trackEvent("product_view", { product_name: route.product_name }, { once: true });
       if (route?.solution_name) trackEvent("solution_view", { solution_name: route.solution_name }, { once: true });
+      if (route?.tool_name && route.tool_category) trackEvent("tool_view", { tool_name: route.tool_name, tool_category: route.tool_category }, { once: true });
       if (route?.showcase_name) trackEvent("showcase_view", { showcase_name: route.showcase_name }, { once: true });
     };
     // Consent may be granted after an initial landing-page visit.

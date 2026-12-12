@@ -2,21 +2,27 @@
   "name": "opervia",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": "^22.0.0 || ^24.0.0" },
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "test:analytics": "node --experimental-strip-types --test --test-isolation=none tests/analytics.test.mts",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:tools": "node --experimental-strip-types --test --test-isolation=none tests/tools.test.mts",
+    "test:contact": "node --experimental-strip-types --test --test-isolation=none tests/contact.test.mts"
   },
   "dependencies": {
+    "decimal.js": "10.6.0",
     "geist": "1.9.2",
     "lucide-react": "1.89.0",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",

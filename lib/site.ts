@@ -1,5 +1,3 @@
-import { resources, tools } from "./catalog";
-
 const taglineLines = ["Better software.", "Simpler business."] as const;
 
 export const site = {
@@ -16,13 +14,11 @@ export const site = {
 export const navigation = [
   { label: "Solutions", href: "/solutions" },
   { label: "Products", href: "/products" },
-  { label: "Showcase", href: "/showcase" },
-  ...(tools.length ? [{ label: "Free Tools", href: "/tools" }] : []),
-  ...(resources.length ? [{ label: "Resources", href: "/resources" }] : []),
+  { label: "Live Demos", href: "/showcase" },
+  { label: "Free Tools", href: "/tools" },
+  { label: "Resources", href: "/resources" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const emailLink = `mailto:${site.email}`;
-export const inquiryLink = `${emailLink}?subject=${encodeURIComponent("Opervia project inquiry")}&body=${encodeURIComponent(
-  "Hello Opervia,\n\nI'd like to discuss a software project.\n\nName and company:\nIndustry:\nProcess or challenge:\nSoftware or tools in use:\nWhat a better result would look like:\nBudget (optional):\nTimeline (optional):\n",
-)}`;
