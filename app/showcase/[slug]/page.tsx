@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { PageLayout } from "../../../components/page-layout";
-import { DemoLink } from "../../../components/product-card";
+import { DemoLaunch } from "../../../components/showcase-card";
 import { ProductScreenshot } from "../../../components/product-screenshot";
 import { ProjectInquiryCTA } from "../../../components/project-inquiry";
 import { SolutionCards } from "../../../components/solution-card";
@@ -28,12 +28,9 @@ export async function generateMetadata({ params }: Props) {
 export default async function ShowcaseDetailPage({ params }: Props) {
   const entry = await readEntry(params);
   const product = products.find(({ slug }) => slug === entry.relatedProduct);
-  const demo = entry.demoUrl;
   return <PageLayout title={entry.title} description={entry.description}
-    trail={[{ label: "Showcase", path: "/showcase" }, { label: entry.title, path: showcasePath(entry.slug) }]}
-    actions={demo && (product && demo === product.demoUrl
-      ? <DemoLink className="button button-primary" product={product} location="showcase" />
-      : <a className="button button-primary" href={demo}>Try Live Demo <ArrowUpRight size={16} aria-hidden="true" /></a>)}>
+    trail={[{ label: "Live Demos", path: "/showcase" }, { label: entry.title, path: showcasePath(entry.slug) }]}
+    actions={<DemoLaunch entry={entry} />}>
     <div className="shell section detail-layout">
       <div className="detail-copy prose">
         <section><h2>The business problem</h2><p>{entry.problem}</p></section>
@@ -45,6 +42,10 @@ export default async function ShowcaseDetailPage({ params }: Props) {
         <h2>Key features</h2>
         <ul className="feature-list">
           {entry.features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}
+        </ul>
+        <h3>Demo environment</h3>
+        <ul className="bullet-list demo-scope">
+          <li>{entry.demo.sampleData}</li><li>{entry.demo.storage}</li><li>{entry.demo.scope}</li>
         </ul>
         <h3>Applicable to</h3>
         <p>{entry.industries.join(", ")}.</p>

@@ -10,7 +10,6 @@ export function SiteFooter() {
         <Wordmark />
         <nav aria-label="Footer">
           {navigation.map(({ label, href }) => <Link href={href} key={href}>{label}</Link>)}
-          <Link href="/contact">Contact</Link>
         </nav>
         <TrackedLink href={emailLink} analyticsEvent="contact_click" parameters={{ cta_location: "footer" }}>{site.email}</TrackedLink>
       </div>

@@ -209,6 +209,8 @@ function pageParameters(state: Runtime, page: Page) {
     ...eventFieldDefaults,
     ...readCampaign(state),
     product_name: page.product_name ?? null,
+    tool_name: page.tool_name ?? null,
+    tool_category: page.tool_category ?? null,
     page_type: page.page_type,
     page_path: page.path,
     page_location: page.location,

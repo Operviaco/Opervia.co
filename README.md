@@ -18,6 +18,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run dev` | Start the development server. |
 | `npm run lint` | Run ESLint with warnings treated as errors. |
 | `npm run typecheck` | Generate Next.js route types and check TypeScript. |
+| `npm run test:tools` | Test calculator formulas, validation, formatting, exports, and tool events. |
 | `npm run test:analytics` | Test the event contract, approved attribution, and consent rules. |
 | `npm run build` | Create and validate the optimized production build. |
 | `npm run start` | Serve the production build locally. |
@@ -30,21 +31,23 @@ Open [http://localhost:3000](http://localhost:3000).
 | `/solutions` | Solution index. |
 | `/solutions/business-management`, `/solutions/workflow-automation`, `/solutions/business-intelligence`, `/solutions/custom-software`, `/solutions/industry-specific` | Development capabilities, example workflows, and related work. |
 | `/products`, `/products/opervia-quote` | Product index and live demo details. |
-| `/showcase`, `/showcase/spreadsheet-to-quotation` | Showcase index and the working Quote walkthrough. |
+| `/showcase`, `/showcase/spreadsheet-to-quotation` | Live Demos directory and the working Quote walkthrough. |
+| `/tools` and `/tools/[slug]` | Free tools directory and five calculators. See [Free tools](FREE-TOOLS.md). |
+| `/resources` | Business software project planning guide. |
 | `/about`, `/contact`, `/privacy`, `/terms` | Company information, inquiry, privacy, and website terms. |
 
-Homepage section anchors for solutions, products, approach, about, and contact still work. Unknown slugs return a 404. Tools, resources, templates, and guides are reserved for Phase 2. Add their pages and tests alongside real working entries before exposing those areas in navigation or the sitemap.
+Homepage section anchors for solutions, products, approach, about, and contact still work. Unknown slugs return a 404. The Resources page includes an original planning guide. Add future resources when their content and routes are ready.
 
 ## Project structure
 
 - `app/` contains the App Router pages, render-time metadata, sitemap, robots, social card, and consent-gated GTM fallback.
-- `lib/catalog.ts` contains typed solution, product, showcase, tool, and resource registries. `lib/catalog-ids.ts` defines approved slugs shared by routing and analytics.
+- `lib/catalog.ts` contains the solution, product, showcase, and resource catalogs. `lib/tools/` contains the published tool catalog, input definitions, and decimal calculations. `lib/catalog-ids.ts` defines approved slugs shared by routing and analytics.
 - `lib/site.ts` supplies branding, primary navigation, and contact links. `lib/seo.ts` and `lib/site-analytics.ts` centralize metadata and the allowlisted analytics route map.
 - `components/` contains the responsive shell, breadcrumb trail, reusable cards, screenshots, approach, and inquiry call to action.
 - `analytics/` contains the existing consent model, GTM runtime, event definitions, privacy copy, and setup documentation.
 - `public/` contains the brand symbol and genuine product media.
 
-To publish a product or showcase, register its slug and complete content, add genuine screenshots, link it to relevant solutions, and verify its demo URL. Catalog-driven routes, metadata, and sitemap entries are generated on build. Use the **Client Project** status only for completed work with permission to publish.
+To publish a product or working demo, register its slug and complete content, add genuine screenshots, link it to relevant solutions, and verify its demo URL. Catalog-driven routes, metadata, and sitemap entries are generated on build. See [Live Demo architecture](LIVE-DEMOS.md).
 
 ## Contact
 
