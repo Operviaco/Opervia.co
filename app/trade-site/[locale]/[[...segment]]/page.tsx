@@ -8,6 +8,7 @@ import { copy } from "../../../../lib/trade/content";
 import { sourcingConfig } from "../../../../lib/trade/inquiry";
 import { isLocale, isTradePage, languages, tradeEmail, tradePath, type Locale, type TradePage } from "../../../../lib/trade/routes";
 import { publishedLocales, tradeMetadata, tradeStructuredData } from "../../../../lib/trade/seo";
+import "../../display.css";
 import "../../trade.css";
 
 type Props = { params: Promise<{ locale: string; segment?: string[] }> };
@@ -78,21 +79,33 @@ function Closing({ locale, t }: { locale:Locale; t:T }) {
   </div></section>;
 }
 
+const freightCaption = { en:"Container terminal", tr:"Konteyner terminali", ja:"コンテナターミナル" };
+
+function Industries({ locale, t }: { locale:Locale; t:T }) {
+  return <div className="trade-industries">
+    <figure className="trade-freight-image">
+      <Image src="/trade/container-freight.webp" alt="" fill sizes="(min-width: 960px) 38vw, (min-width: 720px) 55vw, 100vw" />
+      <figcaption>{freightCaption[locale]}</figcaption>
+    </figure>
+    <Entries items={t.industries} variant="trade-category-grid" />
+  </div>;
+}
+
 function Home({ locale, t }: { locale:Locale; t:T }) {
-  const title = locale === "en" ? <>Connecting Japan<br className="trade-title-break" /> to Global Markets.</> : t.homeTitle;
+  const title = locale === "en" ? <>Connecting Japan <em>to Global Markets.</em></> : t.homeTitle;
   return <>
     <section className="trade-hero"><div className="trade-shell trade-hero-grid">
       <div className="trade-hero-copy"><p className="trade-kicker">{t.tagline}</p><h1>{title}</h1><p className="trade-intro">{t.intro}</p>
         <div className="trade-actions"><QuoteLink locale={locale} /><a className="trade-text-link" href={tradePath(locale,"services")}>{t.learn}{plainArrow}</a></div>
       </div>
       <figure className="trade-hero-image">
-        <Image src="/trade/tokyo.webp" alt="" fill sizes="(min-width: 1000px) 52vw, (min-width: 760px) 46vw, 100vw" preload />
+        <Image src="/trade/tokyo.webp" alt="" fill sizes="(min-width: 800px) 80vw, 100vw" preload />
         <figcaption><i aria-hidden="true" />{t.photo}</figcaption>
       </figure>
     </div></section>
     <section className="trade-market"><div className="trade-shell">{t.market}</div></section>
     <section className="trade-section trade-shell"><div className="trade-section-heading"><h2>{locale === "en" ? "Our Services" : t.nav.services}</h2><a className="trade-text-link" href={tradePath(locale,"services")}>{t.nav.services}{plainArrow}</a></div><Entries items={t.services} /></section>
-    <section className="trade-section trade-tint"><div className="trade-shell"><div className="trade-section-heading"><h2>{locale === "en" ? "Industries We Explore" : t.nav.industries}</h2><a className="trade-text-link" href={tradePath(locale,"industries")}>{t.nav.industries}{plainArrow}</a></div><Entries items={t.industries} variant="trade-category-grid" /></div></section>
+    <section className="trade-section trade-tint trade-industry-section"><div className="trade-shell"><div className="trade-section-heading"><h2>{locale === "en" ? "Industries We Explore" : t.nav.industries}</h2><a className="trade-text-link" href={tradePath(locale,"industries")}>{t.nav.industries}{plainArrow}</a></div><Industries locale={locale} t={t} /></div></section>
     <section className="trade-section trade-shell trade-split"><div><h2>{t.nav["how-it-works"]}</h2><a className="trade-text-link" href={tradePath(locale,"how-it-works")}>{t.nav["how-it-works"]}{plainArrow}</a></div><Steps items={t.steps} /></section>
     <section className="trade-section trade-tint"><div className="trade-shell"><div className="trade-section-heading"><h2>{t.why}</h2><a className="trade-text-link" href={tradePath(locale,"about")}>{t.nav.about}{plainArrow}</a></div><Entries items={t.reasons} /></div></section>
     <Closing locale={locale} t={t} />
@@ -119,7 +132,7 @@ function Interior({ locale, page, t }: { locale:Locale; page:Exclude<TradePage,"
     </div></header>
     {isInquiry && <Inquiry locale={locale} t={t} />}
     {page === "services" && <div className="trade-shell trade-section"><h2 className="sr-only">{t.nav.services}</h2><Entries items={t.services} /></div>}
-    {page === "industries" && <div className="trade-shell trade-section"><h2 className="sr-only">{t.nav.industries}</h2><Entries items={t.industries} variant="trade-category-grid" /></div>}
+    {page === "industries" && <div className="trade-shell trade-section"><h2 className="sr-only">{t.nav.industries}</h2><Industries locale={locale} t={t} /></div>}
     {page === "how-it-works" && <div className="trade-shell trade-section trade-prose"><h2 className="sr-only">{t.nav["how-it-works"]}</h2><Steps items={t.steps} /></div>}
     {page === "about" && <div className="trade-shell trade-section"><p className="trade-mission">{t.aboutMore}</p><div className="trade-section-heading"><h2>{t.why}</h2></div><Entries items={t.reasons} /></div>}
     {page === "privacy" && <div className="trade-shell trade-section trade-prose">{t.policies.map(([title,body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}<a href={`mailto:${tradeEmail}`}>{tradeEmail}</a><div><CookieSettings label={cookieLabel[locale]} /></div></div>}

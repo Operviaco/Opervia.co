@@ -24,3 +24,8 @@ The Tokyo editorial photograph is by Jezael Melgoza, distributed under the Unspl
 
 - [Unsplash image](https://images.unsplash.com/photo-1540959733332-eab4deabeeaf)
 - [Unsplash License](https://unsplash.com/license)
+
+The container freight photograph is editorial imagery distributed under the Unsplash License.
+
+- [Container terminal photograph](https://images.unsplash.com/photo-1494412519320-aa613dfb7738)
+- [Instrument Serif license](public/trade/fonts/OFL.txt)
