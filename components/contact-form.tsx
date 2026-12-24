@@ -8,7 +8,7 @@ import { trackEvent } from "../analytics/runtime";
 import type { ContactMode } from "../lib/contact/config";
 
 type TurnstileOptions = {
-  sitekey: string; action: string; size: "flexible" | "compact";
+  sitekey: string; action: string; language?: string; size: "flexible" | "compact";
   callback: (token: string) => void;
   "expired-callback": () => void;
   "error-callback": () => void;
@@ -21,7 +21,13 @@ const fields = [
   { id: "email", label: "Email address", required: true, max: 254, autoComplete: "email", type: "email" },
 ] as const;
 
-function Challenge({ siteKey, revision, onToken }: { siteKey: string; revision: number; onToken: (token: string) => void }) {
+export function Challenge({ siteKey, revision, onToken, language, labels = {
+  heading: "Security check", loading: "Loading security check…",
+  failed: "The security check could not load. Reload the page or use the direct email option.",
+} }: {
+  siteKey: string; revision: number; onToken: (token: string) => void; language?: string;
+  labels?: { heading: string; loading: string; failed: string };
+}) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const target = useRef<HTMLDivElement>(null);
@@ -43,7 +49,7 @@ function Challenge({ siteKey, revision, onToken }: { siteKey: string; revision: 
       size = next;
       try {
         widget = turnstile.render(node, {
-          sitekey: siteKey, action: "project_inquiry", size,
+          sitekey: siteKey, action: "project_inquiry", size, language,
           callback: (value) => { setFailed(false); onToken(value); },
           "expired-callback": () => { onToken(""); },
           "error-callback": () => { onToken(""); setFailed(true); },
@@ -60,15 +66,15 @@ function Challenge({ siteKey, revision, onToken }: { siteKey: string; revision: 
       observer.disconnect();
       if (widget !== undefined) turnstile.remove(widget);
     };
-  }, [ready, siteKey, revision, onToken]);
+  }, [ready, siteKey, revision, onToken, language]);
 
   return <div className="contact-challenge">
     <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
       strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setFailed(true)} />
-    <p><ShieldCheck size={16} aria-hidden="true" />Security check</p>
-    {!ready && !failed && <p className="contact-small" role="status">Loading security check…</p>}
+    <p><ShieldCheck size={16} aria-hidden="true" />{labels.heading}</p>
+    {!ready && !failed && <p className="contact-small" role="status">{labels.loading}</p>}
     <div ref={target} />
-    {failed && <p className="contact-small" role="status">The security check could not load. Reload the page or use the direct email option.</p>}
+    {failed && <p className="contact-small" role="status">{labels.failed}</p>}
   </div>;
 }
 

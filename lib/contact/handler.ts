@@ -1,3 +1,4 @@
+import type { ZodType } from "zod";
 import { getContactConfig, type LiveConfig } from "./config.ts";
 import { contactEmails } from "./email.ts";
 import { deliveryKey, limitContact, sendContactEmail, verifyChallenge } from "./providers.ts";
@@ -41,7 +42,20 @@ type Dependencies = {
   log?: (stage: "protection_unavailable" | "notification_unconfirmed" | "acknowledgement_unconfirmed") => void;
 };
 
-export async function handleContact(request: Request, config: ReturnType<typeof getContactConfig>, dependencies: Dependencies = {}) {
+type Submission = { token: string; companyFax: string };
+
+export function handleContact(request: Request, config: ReturnType<typeof getContactConfig>, dependencies: Dependencies = {}) {
+  return handleInquiry(request, config, contactRequestSchema, contactEmails, dependencies);
+}
+
+export async function handleInquiry<T extends Submission>(
+  request: Request,
+  config: ReturnType<typeof getContactConfig>,
+  schema: ZodType<T>,
+  makeEmails: (data: Omit<T, keyof Submission>, from: string, to: string) => ReturnType<typeof contactEmails>,
+  dependencies: Dependencies = {},
+  scope = "contact",
+) {
   const log = dependencies.log ?? ((stage) => console.warn(`contact:${stage}`));
   if (config.mode === "off") return message(503, "Online inquiries are unavailable. Please use the direct email option.");
   if (!config.origins.includes(request.headers.get("origin") ?? "")) return message(403, "Open the contact page to submit an inquiry.");
@@ -52,7 +66,7 @@ export async function handleContact(request: Request, config: ReturnType<typeof 
   if (declared && Number(declared) > bodyLimit) return message(413, "Your inquiry is too large.");
   const incoming = await decodeBody(request);
   if (incoming.error) return message(incoming.error, incoming.error === 413 ? "Your inquiry is too large." : "The request could not be read.");
-  const parsed = contactRequestSchema.safeParse(incoming.value);
+  const parsed = schema.safeParse(incoming.value);
   if (!parsed.success) {
     const fields: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
@@ -79,13 +93,13 @@ export async function handleContact(request: Request, config: ReturnType<typeof 
 
   const accepted = async (kind: "notice" | "ack", email: Parameters<typeof sendContactEmail>[0], live: LiveConfig) => {
     try {
-      return await sendContactEmail(email, deliveryKey(inquiry, live.secret, kind), live, dependencies.fetcher);
+      return await sendContactEmail(email, deliveryKey(inquiry, live.secret, kind, scope), live, dependencies.fetcher);
     } catch {
       return false;
     }
   };
 
-  const emails = contactEmails(inquiry, config.from, config.to);
+  const emails = makeEmails(inquiry, config.from, config.to);
   if (!await accepted("notice", emails.notification, config)) {
     log("notification_unconfirmed");
     return message(503, "We could not confirm receipt. You can retry this inquiry or use the direct email option.");

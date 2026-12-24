@@ -4,12 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { accepted, denied, parseConsent, preferencesEvent, type AnalyticsPages, type Consent, type EventName, type EventPayloads, type ProductName } from "./contract";
+import { consentCopy } from "./consent-copy";
+import { tradePath, type Locale } from "../lib/trade/routes";
 import { consentSnapshot, initialize, refreshConsent, saveConsent, setPage, subscribeConsent, trackEvent } from "./runtime";
 
-export function Analytics({ id, campaigns, advertisingTags, origin, pages }: {
-  id: string; campaigns: string; advertisingTags: boolean; origin: string; pages: AnalyticsPages;
+export function Analytics({ id, campaigns, advertisingTags, origin, pages, locale = "en" }: {
+  id: string; campaigns: string; advertisingTags: boolean; origin: string; pages: AnalyticsPages; locale?: Locale;
 }) {
   const pathname = usePathname();
+  const t = consentCopy[locale];
   const snapshot = useSyncExternalStore(subscribeConsent, consentSnapshot, () => "pending");
   const dialog = useRef<HTMLDialogElement>(null);
   const [pref, setPref] = useState<Consent>(denied);
@@ -57,41 +60,41 @@ export function Analytics({ id, campaigns, advertisingTags, origin, pages }: {
     {(snapshot === "undecided" || snapshot === "blocked") && (
       <section className="op-consent-banner" aria-labelledby="op-consent-title">
         <div>
-          <h2 id="op-consent-title">Your cookie choices</h2>
-          <p>With your permission, we use Google tags to measure site usage and ad performance. Review our <Link href="/privacy">privacy and cookie policy</Link>.</p>
-          {snapshot === "blocked" && <p role="alert">Your browser couldn’t save cookie settings. Optional tracking stays off.</p>}
+          <h2 id="op-consent-title">{t.title}</h2>
+          <p>{t.intro} <Link href={tradePath(locale, "privacy")}>{t.policy}</Link>.</p>
+          {snapshot === "blocked" && <p role="alert">{t.blocked}</p>}
         </div>
         <div className="op-consent-actions">
-          <button type="button" onClick={() => choose(accepted)}>Accept</button>
-          <button type="button" onClick={() => choose(denied)}>Reject</button>
-          <CookieSettings label="Manage Preferences" />
+          <button type="button" onClick={() => choose(accepted)}>{t.accept}</button>
+          <button type="button" onClick={() => choose(denied)}>{t.reject}</button>
+          <CookieSettings label={t.manage} />
         </div>
       </section>
     )}
 
     <dialog ref={dialog} className="op-consent-dialog" aria-labelledby="op-preferences-title">
       <form onSubmit={(event) => { event.preventDefault(); choose(pref); }}>
-        <h2 id="op-preferences-title">Cookie preferences</h2>
-        <p>Changes apply across Opervia’s websites. Essential storage keeps your choices and the website working.</p>
+        <h2 id="op-preferences-title">{t.preferences}</h2>
+        <p>{t.applies}</p>
         <fieldset>
-          <legend>Optional purposes</legend>
+          <legend>{t.optional}</legend>
           <label>
             <input type="checkbox" name="analytics" checked={pref.analytics} onChange={(e) => setPref({ ...pref, analytics: e.target.checked })} />
-            <span><strong>Analytics</strong><small>Measure visits and feature usage.</small></span>
+            <span><strong>{t.analytics}</strong><small>{t.analyticsDetails}</small></span>
           </label>
           <label>
             <input type="checkbox" name="ads" checked={pref.ads} onChange={(e) => setPref({ ...pref, ads: e.target.checked, personalization: e.target.checked && pref.personalization })} />
-            <span><strong>Advertising measurement</strong><small>Measure which ads lead to a visit or demo.</small></span>
+            <span><strong>{t.ads}</strong><small>{t.adsDetails}</small></span>
           </label>
           <label>
             <input type="checkbox" name="personalization" disabled={!pref.ads} checked={pref.personalization} onChange={(e) => setPref({ ...pref, personalization: e.target.checked })} />
-            <span><strong>Personalized advertising</strong><small>Allow ads to be tailored to you. Requires advertising measurement.</small></span>
+            <span><strong>{t.personalization}</strong><small>{t.personalizationDetails}</small></span>
           </label>
         </fieldset>
-        {snapshot === "blocked" && <p role="alert">Cookie settings could not be saved. Optional tracking stays off.</p>}
+        {snapshot === "blocked" && <p role="alert">{t.blocked}</p>}
         <div className="op-consent-actions">
-          <button type="button" onClick={() => dialog.current?.close()}>Cancel</button>
-          <button type="submit" className="op-consent-primary">Save Preferences</button>
+          <button type="button" onClick={() => dialog.current?.close()}>{t.cancel}</button>
+          <button type="submit" className="op-consent-primary">{t.save}</button>
         </div>
       </form>
     </dialog>

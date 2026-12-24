@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
-import { publicPaths } from "../lib/catalog";
-import { site } from "../lib/site";
+import { alternates, publishedLocales } from "../lib/trade/seo";
+import { origin, tradePages, tradePath } from "../lib/trade/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publicPaths.map((path) => ({ url: new URL(path, site.url).href }));
+  return tradePages.flatMap((page) => publishedLocales().map((locale) => ({
+    url: origin + tradePath(locale,page),
+    alternates: { languages:alternates(page) },
+  })));
 }
