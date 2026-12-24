@@ -2,15 +2,14 @@ import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
 import { challengeAction, type LiveConfig } from "./config.ts";
 import type { ContactEmail } from "./email.ts";
-import type { Inquiry } from "./schema.ts";
 
 export const windowSeconds = 600;
 const timeout = () => AbortSignal.timeout(6500);
 export const digest = (secret: string, message: string) => createHmac("sha256", secret).update(message).digest("hex");
 
-export function deliveryKey(inquiry: Inquiry, secret: string, kind: "notice" | "ack") {
+export function deliveryKey(inquiry: object, secret: string, kind: "notice" | "ack", scope = "contact") {
   // The two operations have independent Resend idempotency keys.
-  return `opervia-contact-v1-${kind}-${digest(secret, JSON.stringify(inquiry))}`;
+  return `opervia-${scope}-v1-${kind}-${digest(secret, JSON.stringify(inquiry))}`;
 }
 
 const rateScript = `

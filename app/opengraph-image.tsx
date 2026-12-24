@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
-import { site } from "../lib/site";
 
-export const alt = `${site.name}. ${site.tagline} ${site.category}.`;
+
+export const alt = "Opervia. Your Gateway to Japanese Products.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -20,14 +20,14 @@ export default function OpenGraphImage() {
           padding: 82,
         }}
       >
-        <span style={{ fontSize: 40, fontWeight: 700 }}>{site.name}<span style={{ color: "#9aabff" }}>.</span></span>
+        <span style={{ fontSize: 40, fontWeight: 700 }}>Opervia<span style={{ color: "#eea591" }}>.</span></span>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 96, fontWeight: 700, letterSpacing: -5 }}>
-          <span>{site.taglineLines[0]}</span>
-          <span style={{ color: "#b1beff" }}>{site.taglineLines[1]}</span>
+          <span>Your Gateway to</span>
+          <span style={{ color: "#f2baaa" }}>Japanese Products.</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#c4d1e0" }}>
-          <span>{site.category}</span>
-          <span>{new URL(site.url).hostname}</span>
+          <span>Product Sourcing and Trade</span>
+          <span>opervia.co</span>
         </div>
       </div>
     ),
