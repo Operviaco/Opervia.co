@@ -1,0 +1,15 @@
+:root {
+  color-scheme: dark;
+  --co-bg: #101F1B;
+  --co-secondary: #192D26;
+  --co-surface: #223A30;
+  --co-accent: #B7C9BC;
+  --co-text: #F0F2ED;
+  --co-muted: #9BA9A1;
+  --co-border: #385849;
+  --co-radius: 6px;
+  --co-control-border: var(--co-muted);
+  --co-danger: #F1AFA7;
+  --co-danger-bg: #342624;
+  --co-warning: #DECCA0;
+}

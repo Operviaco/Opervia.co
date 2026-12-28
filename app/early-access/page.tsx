@@ -15,7 +15,7 @@ export default function EarlyAccess() {
     <Section><div className="co-form-layout">
       <div>{previewOrigins().length ? <EarlyAccessForm /> : <div className="co-panel"><h2>Early access is in preparation</h2>
         <p>Registration will open after review.</p><TextLink href="/audit">Explore Audit</TextLink></div>}</div>
-      <aside className="co-panel co-tone--sage"><h2>Founding Merchant Program</h2>
+      <aside className="co-panel co-tone--surface"><h2>Founding Merchant Program</h2>
         <p>The first 10 participating merchants will be invited to give product feedback.</p>
         <p>The planned permanent free plan includes five invoice audits per month and all available commercial features.</p>
         <p>Joining carries no payment commitment. Invitations will follow when the product is ready for early access.</p>

@@ -2,7 +2,7 @@ import { FileCheck2, FileSpreadsheet } from "lucide-react";
 import { ButtonLink, Section, TextLink } from "./ui";
 
 export function Products({ title = "Purpose-built tools for better business." }: { title?: string }) {
-  return <Section tone="white" id="products">
+  return <Section tone="primary" id="products">
     <div className="co-section-head"><h2>{title}</h2></div>
     <div className="co-grid co-grid--two">
       <article className="co-product co-product--audit">
@@ -27,7 +27,7 @@ const principles = [
 ] as const;
 
 export function Philosophy() {
-  return <Section tone="forest" id="approach" className="co-philosophy">
+  return <Section tone="surface" id="approach" className="co-philosophy">
     <h2>Business software should simplify, not complicate.</h2>
     <div className="co-grid co-grid--three">{principles.map(([title,description]) => <article key={title}>
       <h3>{title}</h3><p>{description}</p>

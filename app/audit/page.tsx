@@ -15,7 +15,7 @@ const capabilities = [
 
 export default function Audit() {
   return <main id="main" className="co-main" tabIndex={-1}>
-    <Section tone="sage" className="co-hero"><div className="co-hero-grid">
+    <Section tone="surface" className="co-hero"><div className="co-hero-grid">
       <div className="co-hero-copy"><p className="co-eyebrow">Opervia Audit / For Shopify</p>
         <h1>Greater control over supplier costs.</h1>
         <p className="co-lede">{description}</p>

@@ -1,13 +1,13 @@
 .op-consent-banner,
 .op-consent-dialog {
-  --op-consent-ink: #142438;
-  --op-consent-muted: #52627a;
-  --op-consent-line: #dce4ee;
+  --op-consent-ink: var(--co-text);
+  --op-consent-muted: var(--co-muted);
+  --op-consent-line: var(--co-control-border);
   color: var(--op-consent-ink);
-  background: white;
+  background: var(--co-secondary);
   border: 1px solid var(--op-consent-line);
   border-radius: .55rem;
-  box-shadow: 0 10px 35px #14243824;
+  box-shadow: 0 10px 35px #0004;
 }
 .op-consent-banner {
   position: fixed;
@@ -25,7 +25,7 @@
   line-height: 1.5;
   margin-top: .3rem;
 }
-.op-consent-banner a { color: #4053ac; text-decoration: underline; text-underline-offset: .18em; }
+.op-consent-banner a { color: var(--co-accent); text-decoration: underline; text-underline-offset: .18em; }
 .op-consent-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
 .op-consent-actions button {
   min-height: 2.4rem;
@@ -36,9 +36,9 @@
   font-weight: 620;
   cursor: pointer;
 }
-.op-consent-actions button:hover { background: #eef2f8; }
-.op-consent-actions .op-consent-primary { background: var(--op-consent-ink); color: white; border-color: var(--op-consent-ink); }
-.op-consent-actions .op-consent-primary:hover { background: #244060; }
+.op-consent-actions button:hover { background: var(--co-surface); }
+.op-consent-actions .op-consent-primary { background: var(--co-accent); color: var(--co-bg); border-color: var(--co-accent); }
+.op-consent-actions .op-consent-primary:hover { background: var(--co-text); }
 .op-consent-dialog {
   position: fixed;
   inset: 0;
@@ -48,12 +48,12 @@
   padding: 1.1rem;
   overflow: auto;
 }
-.op-consent-dialog::backdrop { background: #14243875; }
+.op-consent-dialog::backdrop { background: #101f1bcc; }
 .op-consent-dialog fieldset { border: 0; padding: 0; margin-top: 1rem; }
 .op-consent-dialog legend { font-size: .83rem; font-weight: 680; }
 .op-consent-dialog label { display: flex; align-items: start; gap: .55rem; padding-top: .7rem; font-size: .86rem; cursor: pointer; }
 .op-consent-dialog label span, .op-consent-dialog small { display: block; }
-.op-consent-dialog label input { margin-top: .28rem; accent-color: #4053ac; }
+.op-consent-dialog label input { margin-top: .28rem; accent-color: var(--co-accent); }
 .op-cookie-settings {
   color: inherit;
   font-size: inherit;

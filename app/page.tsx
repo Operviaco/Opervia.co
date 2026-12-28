@@ -8,7 +8,7 @@ export const metadata = pageMetadata({title:"Business Operations Software",descr
 
 export default function Home() {
   return <main id="main" className="co-main" tabIndex={-1}>
-    <Section tone="ivory" className="co-hero">
+    <Section tone="secondary" className="co-hero">
       <div className="co-hero-grid">
         <div className="co-hero-copy">
           <p className="co-eyebrow">Business operations software</p>

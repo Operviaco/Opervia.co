@@ -31,13 +31,13 @@ export default async function ProductPage({ params }: Props) {
       applicationCategory:"BusinessApplication", operatingSystem:"Web browser", description:product.description,
       publisher:{"@id":organization["@id"]},
     }} />
-    <Section tone="ivory" className="co-hero"><div className="co-hero-grid">
+    <Section tone="secondary" className="co-hero"><div className="co-hero-grid">
       <div className="co-hero-copy"><p className="co-eyebrow">Opervia Quote</p><h1>Make every quote count.</h1>
         <p className="co-lede">Simplify your business calculations and quoting process.</p>
         <div className="co-actions"><DemoLink className="co-button co-button--primary" product={product} />
           <ButtonLink href={product.url} variant="secondary">Visit Product Website</ButtonLink></div>
       </div>
-      <div className="co-media co-tone--sage"><ProductScreenshot shot={product.screenshot} /></div>
+      <div className="co-media co-tone--surface"><ProductScreenshot shot={product.screenshot} /></div>
     </div></Section>
     <Section><div className="co-grid co-grid--two">
       <div className="co-section-head"><h2>From project costs to customer-ready quotes</h2>
@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: Props) {
         <p>The public demo runs in your browser and uses local storage. Use sample data or try the workflow with your own spreadsheet.</p>
         {related.map((entry) => <TextLink key={entry.slug} href={showcasePath(entry.slug)}>{entry.title}</TextLink>)}
       </div>
-      <aside className="co-panel co-tone--sage"><h2>What the demo supports</h2>
+      <aside className="co-panel co-tone--surface"><h2>What the demo supports</h2>
         <ul className="feature-list">{product.features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}</ul>
         <p>Internal costs and margins stay separate from customer-facing documents.</p>
       </aside>

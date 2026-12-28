@@ -5,7 +5,7 @@ import { Copy, Download } from "lucide-react";
 import { decimal, formatMoney, type Amount, type Currency } from "../../lib/tools/calculations";
 import { displayMetric, toCsv, type ToolResult } from "../../lib/tools/forms";
 
-const chartColors = ["#4053ac", "#357984", "#8760a2", "#98734c", "#758873", "#6d758e", "#345980", "#9a6d78"];
+const chartColors = ["#B7C9BC", "#83AE98", "#D6C59D", "#A8BFA4", "#7AAEAA", "#CDB695", "#8DB0A7", "#D2D9BD"];
 
 function CostBreakdown({ entries, currency }: { entries: NonNullable<ToolResult["breakdown"]>; currency: Currency }) {
   const total = entries.reduce((sum, entry) => sum.plus(entry.value), decimal(0));

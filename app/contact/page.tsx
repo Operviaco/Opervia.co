@@ -14,7 +14,7 @@ export default function Contact() {
   return <main id="main" className="co-main" tabIndex={-1}>
     <PageIntro title="Contact Opervia" description="Get in touch with questions about our products or business software." />
     <Section><div className="co-form-layout">
-      <div className="co-panel co-tone--sage">
+      <div className="co-panel co-tone--surface">
         <Mail size={24} strokeWidth={1.6} aria-hidden="true" /><h2>Business inquiries</h2>
         <TrackedLink className="co-link" href={emailLink} analyticsEvent="contact_click" parameters={{cta_location:"contact_page"}}>{site.email}<ArrowUpRight size={16} aria-hidden="true" /></TrackedLink>
       </div>
