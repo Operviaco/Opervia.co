@@ -13,6 +13,10 @@ export const analyticsPages: AnalyticsPages = {
     tradePath(locale, page),
     { page_type: page === "contact" || page === "request-a-quote" ? "contact" : page === "privacy" ? "privacy" : "corporate" },
   ]))),
+  "/audit": { page_type: "product" },
+  "/pricing": { page_type: "corporate" },
+  "/company": { page_type: "corporate" },
+  "/early-access": { page_type: "corporate" },
   "/contact": { page_type: "contact" },
   ...Object.fromEntries(solutions.map(({ slug }) =>
     [solutionPath(slug), { page_type: "solution", solution_name: slug }])),

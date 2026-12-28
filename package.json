@@ -14,7 +14,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test:tools": "node --experimental-strip-types --test --test-isolation=none tests/tools.test.mts",
     "test:contact": "node --experimental-strip-types --test --test-isolation=none tests/contact.test.mts",
-    "test:sourcing": "node --experimental-strip-types --test --test-isolation=none tests/sourcing.test.mts"
+    "test:sourcing": "node --experimental-strip-types --test --test-isolation=none tests/sourcing.test.mts",
+    "test:early-access": "node --experimental-strip-types --test --test-isolation=none tests/early-access.test.mts"
   },
   "dependencies": {
     "decimal.js": "10.6.0",

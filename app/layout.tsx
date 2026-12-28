@@ -4,13 +4,13 @@ import { isLocale } from "../lib/trade/routes";
 import { GeistSans } from "geist/font/sans";
 import { Analytics } from "../analytics/components";
 import { analyticsConfig } from "../analytics/config";
-import { SiteHeader } from "../components/site-header";
-import { SiteFooter } from "../components/site-footer";
+import { CorporateHeader, CorporateFooter } from "../components/corporate/chrome";
 import { StructuredData } from "../components/structured-data";
 import { analyticsPages } from "../lib/site-analytics";
 import { organization } from "../lib/seo";
-import { navigation, site } from "../lib/site";
+import { site } from "../lib/site";
 import "./globals.css";
+import "./corporate.css";
 import "../analytics/analytics.css";
 
 export const metadata: Metadata = {
@@ -34,9 +34,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           </noscript>
           <Analytics id={id} campaigns={campaigns} advertisingTags={advertisingTags} origin={site.url} pages={analyticsPages} locale={locale} />
         </>}
-        {!locale && <><StructuredData data={organization} /><SiteHeader navigation={navigation} /></>}
+        {!locale && <><StructuredData data={organization} /><CorporateHeader /></>}
         {children}
-        {!locale && <SiteFooter />}
+        {!locale && <CorporateFooter />}
       </body>
     </html>
   );

@@ -16,6 +16,8 @@ export default function PrivacyPage() {
   return <PageLayout trail={[{ label: info.title, path: info.path }]} title={info.title} description={info.description}>
     <div className="shell section prose legal-copy">
       <AnalyticsPolicy />
+      <h2>Audit early access preview</h2>
+      <p>The early access preview validates preset sample details and selected answers. It does not store registrations, send emails, or record consent. Opervia will review the privacy notice before opening enrollment.</p>
       <h2>Project inquiries</h2>
       <p>When you submit the contact form, Opervia uses the details you provide to evaluate and respond to your request. Resend processes the submitted details to send the team notification and the confirmation email. Opervia retains correspondence in its mailbox as needed to respond and keep a project record. Submitting an inquiry only authorizes contact about that inquiry.</p>
       <p>Cloudflare Turnstile processes browser and network signals to check for automated abuse. Upstash stores short-lived request counts keyed by a protected identifier derived from the network address. It receives no form fields. The website does not save a separate database record of the inquiry.</p>

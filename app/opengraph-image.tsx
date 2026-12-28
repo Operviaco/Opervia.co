@@ -1,36 +1,16 @@
 import { ImageResponse } from "next/og";
 
-
-export const alt = "Opervia. Your Gateway to Japanese Products.";
-export const size = { width: 1200, height: 630 };
+export const alt = "Opervia. Better operations. Smarter business.";
+export const size = {width:1200,height:630};
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
-    (
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: "100%",
-          height: "100%",
-          background: "#142438",
-          color: "#fff",
-          padding: 82,
-        }}
-      >
-        <span style={{ fontSize: 40, fontWeight: 700 }}>Opervia<span style={{ color: "#eea591" }}>.</span></span>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 96, fontWeight: 700, letterSpacing: -5 }}>
-          <span>Your Gateway to</span>
-          <span style={{ color: "#f2baaa" }}>Japanese Products.</span>
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#c4d1e0" }}>
-          <span>Product Sourcing and Trade</span>
-          <span>opervia.co</span>
-        </div>
+    <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column",justifyContent:"space-between",padding:74,background:"#142D29",color:"#FFFFFF"}}>
+      <div style={{fontSize:38,fontWeight:700,display:"flex"}}>Opervia</div>
+      <div style={{display:"flex",flexDirection:"column",fontSize:88,fontWeight:700,letterSpacing:-4,lineHeight:1}}>
+        <span>Better operations.</span><span style={{color:"#C5D8CC"}}>Smarter business.</span>
       </div>
-    ),
-    size,
-  );
+      <div style={{fontSize:26,color:"#E9EEE7",display:"flex"}}>Business operations software · opervia.co</div>
+    </div>,size);
 }

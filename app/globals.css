@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #142438;
-  --color-surface: #f8fafc;
-  --color-muted: #52627a;
-  --color-line: #e2e8f0;
-  --color-accent: #4053ac;
-  --font-sans: var(--font-geist-sans), Arial, sans-serif;
+  --color-brand: #142D29;
+  --color-surface: #F7F7F2;
+  --color-muted: #56635D;
+  --color-line: #E0E5E2;
+  --color-accent: #285C4D;
+  --font-sans: "Inter", var(--font-geist-sans), Arial, sans-serif;
 }
 
 @layer base {
@@ -203,7 +203,7 @@
     border: 1px solid #c8d6e8;
     border-radius: .38rem;
     background: white;
-    box-shadow: 0 12px 24px -12px #14243853;
+    box-shadow: 0 12px 24px -12px #142D2953;
   }
   .screenshot figcaption { color: #435674; font-size: .76rem; line-height: 1.4; text-align: center; }
 

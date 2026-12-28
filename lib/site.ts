@@ -1,14 +1,14 @@
-const taglineLines = ["Better software.", "Simpler business."] as const;
+const taglineLines = ["Better operations.", "Smarter business."] as const;
 
 export const site = {
   name: "Opervia",
   url: "https://opervia.co",
   email: "arda@opervia.co",
-  category: "Independent Software Development Company",
+  category: "Business Operations Software",
   tagline: taglineLines.join(" "),
   taglineLines,
   description:
-    "We design and develop practical software solutions that simplify operations, automate repetitive work, and help businesses work more efficiently.",
+    "Practical software that helps businesses simplify operations, understand costs and make better financial decisions.",
 } as const;
 
 export const navigation = [

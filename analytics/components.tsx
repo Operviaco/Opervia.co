@@ -8,11 +8,11 @@ import { consentCopy } from "./consent-copy";
 import { tradePath, type Locale } from "../lib/trade/routes";
 import { consentSnapshot, initialize, refreshConsent, saveConsent, setPage, subscribeConsent, trackEvent } from "./runtime";
 
-export function Analytics({ id, campaigns, advertisingTags, origin, pages, locale = "en" }: {
+export function Analytics({ id, campaigns, advertisingTags, origin, pages, locale }: {
   id: string; campaigns: string; advertisingTags: boolean; origin: string; pages: AnalyticsPages; locale?: Locale;
 }) {
   const pathname = usePathname();
-  const t = consentCopy[locale];
+  const t = consentCopy[locale ?? "en"];
   const snapshot = useSyncExternalStore(subscribeConsent, consentSnapshot, () => "pending");
   const dialog = useRef<HTMLDialogElement>(null);
   const [pref, setPref] = useState<Consent>(denied);
@@ -61,7 +61,7 @@ export function Analytics({ id, campaigns, advertisingTags, origin, pages, local
       <section className="op-consent-banner" aria-labelledby="op-consent-title">
         <div>
           <h2 id="op-consent-title">{t.title}</h2>
-          <p>{t.intro} <Link href={tradePath(locale, "privacy")}>{t.policy}</Link>.</p>
+          <p>{t.intro} <Link href={locale ? tradePath(locale, "privacy") : "/privacy"}>{t.policy}</Link>.</p>
           {snapshot === "blocked" && <p role="alert">{t.blocked}</p>}
         </div>
         <div className="op-consent-actions">

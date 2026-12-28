@@ -9,7 +9,12 @@ export const tradeEmail = "arda@opervia.co";
 export const isLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
 export const isTradePage = (value: string): value is TradePage => (tradePages as readonly string[]).includes(value);
 export function tradePath(locale: Locale, page: TradePage) {
-  return `${locale === "en" ? "" : `/${locale}`}${page === "home" ? "" : `/${page}`}` || "/";
+  if (locale === "en") {
+    if (page === "home") return "/sourcing";
+    if (page === "about" || page === "contact" || page === "privacy") return `/sourcing/${page}`;
+    return `/${page}`;
+  }
+  return `/${locale}${page === "home" ? "" : `/${page}`}`;
 }
 
 export const categories = ["industrial", "automotive", "outdoor", "watches", "electronics", "consumer", "other"] as const;

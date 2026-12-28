@@ -41,8 +41,8 @@ test("Vercel review submits without delivery, while origin and honeypot are enfo
   assert.equal(sourcingConfig({VERCEL_ENV:"production",CONTACT_PREVIEW_MODE:"true"}).mode,"off");
 });
 
-test("public language routes keep English unprefixed", () => {
-  assert.equal(tradePath("en","home"),"/");
+test("sourcing links preserve localized routes and reserve corporate paths", () => {
+  assert.equal(tradePath("en","home"),"/sourcing");
   assert.equal(tradePath("ja","home"),"/ja");
   assert.equal(tradePath("tr","request-a-quote"),"/tr/request-a-quote");
 });
